@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { marked } from 'marked';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.8.1';
+const version = '0.9.4';
 const sourceDir = join(root, 'content', version);
 const ref = `v${version}`;
 const repository = `https://github.com/cloudboy-jh/compi/blob/${ref}`;
@@ -25,7 +25,7 @@ function markdown(text, source = 'USAGE.md') {
   });
 }
 function bullet(label) {
-  const line = usage.split('\n').find(line => line.startsWith(`- **${label}:**`));
+  const line = usage.split('\n').find(line => line.startsWith(`- **${label}:**`) || line.startsWith(`- **${label}** `));
   assert(line, `Source bullet missing: ${label}`);
   return line.slice(2);
 }
@@ -48,11 +48,12 @@ const details = (title, text, source = 'USAGE.md') => `<details class="source-de
 const sourceLink = (file, anchor = '') => `<a class="source-link" href="${repository}/docs/user/${file}${anchor}">Source: ${escape(file)} ↗</a>`;
 const groups = [
   ['Workspaces and tabs', ['workspace', 'tab', 'group']],
-  ['Panes and layouts', ['pane', 'split', 'layout', 'window']],
-  ['Terminal input and output', ['run', 'attach', 'detach']],
-  ['Files and views', ['files', 'edit', 'notes', 'diff', 'browse', 'chat', 'settings', 'monitor']],
-  ['Palette actions', ['command']],
-  ['Application', ['theme', 'update', 'changes', 'help']],
+  ['Panes', ['pane', 'split', 'layout', 'window']],
+  ['Terminals', ['run', 'attach', 'detach']],
+  ['Views', ['files', 'edit', 'notes', 'diff', 'browse', 'chat', 'threads', 'settings', 'monitor']],
+  ['Palette', ['command']],
+  ['Other apps', ['screenshot']],
+  ['Compi', ['theme', 'update', 'changes', 'help']],
 ];
 const unique = new Set(catalogue.entries.map(entry => entry.command));
 assert.deepEqual([...unique].sort(), groups.flatMap(([, commands]) => commands).sort(), 'Every command must be grouped');
@@ -66,7 +67,7 @@ const sections = [
 <h3>Your first workspace</h3><ol><li>Launch Compi and open the palette with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on macOS.</li><li>Choose <strong>New workspace</strong> to organize a project, then <strong>New terminal tab</strong> to start a shell.</li><li>Choose <strong>Split right</strong> or <strong>Split down</strong>. New tabs and splits inherit the focused terminal’s reported directory.</li></ol>
 ${code('compi split --right\ncompi --json pane list')}
 <p>Run those commands inside a Compi shell. Closing the app window keeps the server-owned shells running; closing a pane or restarting the server is different.</p>
-<p>On Windows, a new installation starts tabs in Windows PowerShell. Choose WSL under <strong>Settings → Terminal → Shell</strong> to start Linux shells instead; an earlier installation stays on WSL.</p>
+<p>On Windows, <strong>Settings → General → Shell</strong> selects Automatic, PowerShell or WSL. Automatic picks WSL for Linux-only folders and PowerShell elsewhere.</p>
 ${details('Using the palette and returning to the shell', `${bullet('The palette')}\n\n${bullet('Views in place')}`)}${sourceLink('INSTALLATION.md')}`,
   },
   {
@@ -79,6 +80,14 @@ ${details('Pane movement, floats, tab groups and layout presets', [bullet('Move 
 ${details('Close confirmation settings', subsection(configuration, '## Closing tabs and panes'), 'CONFIGURATION.md')}
 <h3>Reconnect and recover</h3>${markdown(subsection(usage, '## Shell lifecycle and recovery'))}
 ${details('Terminal scrolling and retained history', subsection(usage, '## Scrolling'))}${sourceLink('USAGE.md')}`,
+  },
+  {
+    id: 'projects', title: 'Projects and the sidebar', content: `
+<p class="section-lead">Keep project folders, tabs and threads together in the sidebar.</p>
+<p>Add a project by opening a folder or cloning a Git URL. Saved projects remain visible without open tabs; Home holds tabs outside a saved project. Drag cards and projects to arrange them, and hover a card to see its panes.</p>
+<p>Choose Chat first or Terminal first at launch or under <strong>Settings → General → New tabs</strong>. Use <strong>Find file in project</strong> to search the selected tab’s project.</p>
+${details('Projects, tabs and sidebar cards', [bullet('Chat first or Terminal first'), bullet('Add project'), bullet('Sidebar'), bullet('New tabs and threads'), bullet('Sidebar cards'), bullet('Drag sidebar cards'), bullet('Find a file in the project')].join('\n\n'))}
+${details('Project settings', subsection(configuration, '## Projects'), 'CONFIGURATION.md')}${sourceLink('USAGE.md')}`,
   },
   {
     id: 'files', title: 'Files, editing and review', content: `
@@ -109,22 +118,21 @@ ${details('When a dev server starts', subsection(configuration, '## Dev servers'
   },
   {
     id: 'chat', title: 'Chat with agents', content: `
-<p class="section-lead">Talk to OMP in a native chat beside your terminals, files and diffs.</p>
-${code('compi chat')}
-<p>Run <code>compi chat</code> in a Compi shell, or choose <strong>OMP chat</strong> in the palette. The chat opens in place of the shell, in its current folder and environment; a WSL terminal runs <code>omp</code> inside the distribution. The shell keeps running underneath: <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> or Esc returns to it. To open chats in a new pane instead, set <strong>Settings → Chat → Opening a chat</strong> to <strong>Beside it</strong>.</p>
-<div class="notice"><strong>Native chat supports OMP only.</strong><p>In ${version}, the chat runs OMP (the <code>omp</code> agent program), which must be installed where the terminal runs. Other agents are not supported in the chat yet. Run them in a terminal, where they can use the same <code>compi</code> CLI.</p></div>
-<ul><li>Enter sends, Shift+Enter starts a new line and <strong>Stop</strong> ends a running turn. While OMP works, Enter steers the running turn; <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd> queues a message for after it.</li><li>Type <code>/</code> for OMP’s commands and <code>@</code> to attach a file from the folder. Paste an image to attach it.</li><li>The row under the message box picks the model, thinking level and mode, and shows context use and cost.</li><li>Each tool call is one line; click it for its input and output. Edits show their diff, with <strong>Open in diff</strong> for Compi’s diff view in a Git repository. Sub-agents are listed with their state, time and cost.</li><li>OMP asks before running tools as its own <code>tools.approvalMode</code> says. <strong>Settings → Chat → Approvals</strong> can choose otherwise.</li></ul>
-<h3>How long a chat runs</h3><p>A chat runs in the Compi daemon, not the window. It keeps going while hidden or with the shell shown, and resumes its session after a daemon restart. It ends when its pane or view closes. Updating Compi restarts the daemon and ends running chats along with shells.</p>
-<h3>Status and the CLI</h3><p>A chat reports program status like a terminal running OMP: working, waiting on you for a permission or question, done or failed. It can notify you like a terminal. OMP in a chat has <code>compi</code> on <code>PATH</code> with the same context as a terminal. A chat shown in place of a terminal targets that terminal’s pane; a chat beside one needs <code>--pane</code> for pane commands.</p>
-<p class="platform-note">Known limits in ${version}: <strong>Open in diff</strong> shows changes not yet staged, and Retry resends attached files but not images.</p>
-${details('Chat controls, sessions, sub-agents and approvals', [bullet('Chat with OMP'), paragraph('`compi chat`')].join('\n\n'))}
+<p class="section-lead">Chat with OMP, Claude Code, Codex or OpenCode beside your terminals, files and diffs.</p>
+${code('compi chat\ncompi chat --agent claude\ncompi threads')}
+<p>Choose <strong>New chat</strong> in the palette or run <code>compi chat</code> in a Compi shell. New chats use the project’s agent when set, otherwise the default in <strong>Settings → General → Default agent</strong>; <code>--agent</code> selects one explicitly. Install the agent where the chat runs. Settings → Agents shows available installations and lets Windows users choose WSL or Windows.</p>
+<p>New chats start as drafts. Send a message to start a thread; reopen chats from <strong>Threads</strong> in the palette. <code>compi threads</code> lists them and <code>compi threads delete ID</code> deletes an ended thread’s saved transcript.</p>
+<p>Use <code>/providers</code>, <code>/login</code> and <code>/logout</code> for sign-in, and <code>/update</code> to update the agent from its chat. Available controls, models and sign-in options depend on the agent.</p>
+${details('Chat controls and thread drafts', [bullet('Chat with an agent'), bullet('New thread drafts'), bullet('Default agent'), paragraph('`compi chat`'), paragraph('`compi threads`')].join('\n\n'))}
+${details('Agent installations and sign-in', [bullet('Agents in WSL and Windows'), bullet('Model providers, sign-in and updates from the chat (every agent)'), bullet('OpenCode')].join('\n\n'))}
 ${details('Chat settings', subsection(configuration, '## Chat'), 'CONFIGURATION.md')}${sourceLink('USAGE.md')}`,
   },
   {
     id: 'agents', title: 'Work with agents', content: `
     ${markdown(agentWorkflow.replace(/^# Work with agents\s*/, ''), 'AGENT_WORKFLOW.md')}
     <h3>Operate the workspace from the CLI</h3>
-    <p>Inside a supported Compi shell, the matching CLI is on <code>PATH</code> and inherits its instance and pane context. Any agent that can run shell commands can use it, including OMP in a native chat. It operates the workspace around the agent; it is not an agent harness.</p>
+    <p>Inside a supported Compi shell, the matching CLI is on <code>PATH</code> and inherits its instance and pane context. Any agent that can run shell commands can use it, including agents in a native chat. It operates the workspace around the agent; it is not an agent harness.</p>
+    <p>On Windows, <code>compi screenshot</code> lets an agent in WSL list and capture another app’s window as a PNG.</p>
 <h3>Discover, inspect, act, read back</h3>${code('compi --json help\ncompi --json pane show\ncompi run -- cargo test --locked -p compi-protocol\ncompi pane capture --scope scrollback --format text')}
 <p>The test command is for a shell in Compi’s source repository. <code>run</code> submits without waiting. Capture reads the output available so far; inspect or capture again to check progress. No fabricated success is returned on behalf of the running program.</p>
 <h3>Choose the exact target</h3>${markdown(paragraph('Outside a Compi shell,'))}
@@ -190,7 +198,7 @@ ${details('Process inspection, quitting and saved columns', [bullet('Inspect and
 <p class="section-lead">Check for updates, understand restarts and recover an installation.</p>
 ${code('compi update --check')}
 <p>Use <strong>Settings → Updates</strong> to check, download and install. Compi checks for updates by default; automatic downloads are off. Nothing installs, closes windows or restarts a daemon without your click.</p>
-<div class="notice"><strong>Updating to ${version} restarts the local daemon.</strong><p>Running shells and chats end, so save your work first. Daemon protocol 40 and workspace format 10 are unchanged from 0.8.0; the new daemon is required for the fixes. The local updater does not restart remote daemons. Shells ended by the restart start fresh in their last directory the first time their tab is shown; earlier output is gone.</p><p>From 0.3.1 or newer, update in the app. From 0.3.0 or earlier, run <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">Compi ${version} Setup</a> once so the old update helper can be replaced.</p></div>
+<div class="notice"><strong>Windows users on 0.8.0 or 0.8.1: <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">use Compi ${version} Setup</a>.</strong><p>The in-app updater in those versions can hang and roll back. Updating restarts the local daemon and ends running shells and chats, so save your work first. The daemon protocol is 44 and the workspace format is 11. The local updater does not restart remote daemons; shells ended by the restart start fresh in their last directory when shown, without earlier output.</p><p>Windows users on 0.3.0 or earlier must also run Setup once to replace the old update helper.</p></div>
 ${details('Update flow and activation recovery', subsection(installation,'## Updates'), 'INSTALLATION.md')}
 ${details('Updating from a terminal', subsection(usage,'### Updating from the terminal'))}
 <h3>Repair and removal</h3>${markdown(subsection(installation,'## Repair and removal'), 'INSTALLATION.md')}
@@ -199,8 +207,8 @@ ${details('Updating from a terminal', subsection(usage,'### Updating from the te
   {
     id: 'troubleshooting', title: 'Troubleshooting', content: `
 <p class="section-lead">Start with the affected environment and preserve the evidence.</p>
-<h3>Windows cannot start a shell</h3><p>New tabs start Windows PowerShell unless <strong>Settings → Terminal → Shell</strong> is set to WSL. For WSL, confirm WSL2 is installed (<code>wsl --install</code>) and your default distribution starts. For a portable install, keep the entire archive together: the daemon requires its bundled terminal runtime. Use Setup’s repair path for installation problems; <code>Compi-Setup.exe --repair</code> also checks WSL.</p>
-<h3>A chat will not start</h3><p>Native chat supports OMP only. Install <code>omp</code> where the terminal runs: for a WSL terminal, inside its distribution. Other agents run in a terminal.</p>
+<h3>Windows cannot start a shell</h3><p>Check <strong>Settings → General → Shell</strong>. For WSL, confirm WSL2 is installed (<code>wsl --install</code>) and your default distribution starts. For a portable install, keep the entire archive together: the daemon requires its bundled terminal runtime. Use Setup’s repair path for installation problems; <code>Compi-Setup.exe --repair</code> also checks WSL.</p>
+<h3>A chat will not start</h3><p>Install the agent where the chat runs. <strong>Settings → Agents</strong> shows what Compi found and marks missing agents <strong>Not installed</strong>.</p>
 <h3>An agent cannot find <code>compi</code></h3><p>Run the agent in a Compi terminal or chat, where the CLI is on <code>PATH</code>. If a WSL distribution’s <code>/etc/profile</code> resets <code>PATH</code> for login shells, an agent’s login shell may not find <code>compi</code>. Outside a Compi shell, choose a daemon with <code>--instance</code> or <code>--connect</code>.</p>
 <h3>A pane is disconnected or already attached</h3><p>Use <strong>Reconnect window</strong> from the palette. It does not restart shells or steal another window’s attachment. Inspect <code>compi --json pane show</code> or open Diagnostics for the error. A process that ended is not restored merely by reconnecting.</p>
 <h3>A browser page will not load</h3><p>Check the address and that the local server is listening, then use Retry. The Windows browser needs WebView2. Native macOS UI checks for ${version} remain unperformed.</p>
@@ -216,7 +224,7 @@ const content = sections.map(section=>`<section class="docs-section" id="${secti
 let head = index.match(/<head>[\s\S]*?<\/head>/)?.[0];
 assert(head, 'Homepage head missing');
 const docsTitle = `Compi documentation · ${version}`;
-const docsDescription = `Install and use Compi ${version}: workspaces, files and review, browser panes, native OMP chat, agents, the compi CLI, notifications and troubleshooting.`;
+const docsDescription = `Install and use Compi ${version}: workspaces, files and review, browser panes, agent chats, the compi CLI, notifications and troubleshooting.`;
 const docsUrl = 'https://compi.dev/docs.html';
 head = [
   [/<title>[\s\S]*?<\/title>/, `<title>${escape(docsTitle)}</title>`],

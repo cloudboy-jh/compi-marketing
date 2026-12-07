@@ -1,7 +1,7 @@
 {
-  "version": "0.8.1",
-  "ref": "v0.8.1",
-  "commit": "d5fb6e34ced93d013f2a86746dd6d0e00363b247",
+  "version": "0.9.4",
+  "ref": "v0.9.4",
+  "commit": "889e2b5504ff632dd6eef7325aa23d7d9de9d6f7",
   "source": "crates/compi-client/src/cli/help.rs",
   "entries": [
     {
@@ -406,17 +406,33 @@
     },
     {
       "command": "chat",
-      "usage": "chat",
-      "summary": "Chat with OMP in or beside the terminal's pane",
-      "detail": "Start a new chat with OMP (the omp agent harness) in the selected terminal's own pane, in place of the shell, which keeps running underneath at its size; Cmd/Ctrl+Shift+E or Esc returns to it. With [chat] open = \"beside\" (Settings → Chat → Opening a chat), it opens in a new pane beside the terminal instead. OMP works in the shell's current directory, in the terminal's environment (a WSL distribution runs omp there). The chat runs in the daemon and keeps going while the view is hidden; it ends when its pane or view closes. --json adds the chat's id and folder.",
-      "example": "compi chat",
+      "usage": "chat [--agent omp|claude|codex|opencode]",
+      "summary": "Chat with an agent in or beside the terminal's pane",
+      "detail": "Start a new chat in the selected terminal's own pane, in place of the shell, which keeps running underneath at its size; Cmd/Ctrl+Shift+E or the pane menu's Show terminal returns to it (Esc never leaves the chat). The chat's agent is --agent, omp (OMP), claude (Claude Code), codex (Codex) or opencode (OpenCode), else the agent of the terminal's project (Settings → Projects), else the Default agent ([chat] agent, Settings → General). With [chat] open = \"beside\" (Settings → Chat → Opening a chat), it opens in a new pane beside the terminal instead. The agent works in the shell's current directory, in the terminal's environment (a WSL distribution runs it there). The chat runs while a pane or view holds it, hidden or not; closing its pane, view or tab ends it with the shell, like any terminal's process. Its transcript stays a thread: Threads in the palette reopens it on the same session, and compi threads lists it. --json adds the chat's id and folder.",
+      "example": "compi chat --agent claude",
       "action": null
+    },
+    {
+      "command": "threads",
+      "usage": "threads",
+      "summary": "List chats with agents, open or ended",
+      "detail": "List the threads the daemon keeps, newest first: every chat with an agent, whether a pane shows it or it has ended, with its title, folder, how long ago it last changed, what it is doing (Working, Waiting, Open in a pane, else Ended) and its id. Threads in the palette opens an ended one in a pane again, its agent starting again on the same session. --json returns each thread's chat, title, created_ms, updated_ms, activity, open and project.",
+      "example": "compi threads",
+      "action": null
+    },
+    {
+      "command": "threads",
+      "usage": "threads delete ID",
+      "summary": "Delete a thread",
+      "detail": "Delete ended thread ID (from compi threads): its saved transcript goes, and Threads in the palette no longer lists it. A thread a pane or view still holds is refused; close its pane first.",
+      "example": "compi threads delete chat-18c2f0a91b2-1f40-0",
+      "action": "delete"
     },
     {
       "command": "settings",
       "usage": "settings [SECTION]",
       "summary": "Show Settings in the terminal's pane",
-      "detail": "Show Settings in the selected terminal's own pane, in place of the shell, which keeps running underneath at its size; Cmd/Ctrl+Shift+E or Esc returns to it. SECTION is appearance, interface, notifications, terminal, chat, keyboard, monitor, updates or advanced; without it the pane keeps the section it shows, else Appearance. From a Settings pane (--pane), that pane changes section.",
+      "detail": "Show Settings in the selected terminal's own pane, in place of the shell, which keeps running underneath at its size; Cmd/Ctrl+Shift+E or Esc returns to it. SECTION is general, terminal, chat, agents, projects, appearance, keyboard, notifications, monitor, updates or advanced; interface opens appearance. Without it the pane keeps the section it shows, else General. From a Settings pane (--pane), that pane changes section.",
       "example": "compi settings terminal",
       "action": null
     },
@@ -506,6 +522,14 @@
       "summary": "Print what changed in this version",
       "detail": "Print the running version and what changed in it, from the notes What's New shows: the headline, the other highlights, then each section under its title. Needs no running Compi. --connect is rejected.",
       "example": "compi --json changes",
+      "action": null
+    },
+    {
+      "command": "screenshot",
+      "usage": "screenshot [NAME]",
+      "summary": "List Windows app windows, or save one as a PNG",
+      "detail": "Without NAME, list the app windows open on this Windows PC, frontmost first: ID, app (its .exe), PID, size in pixels (marked minimized) and title. With NAME, capture one window as it draws itself, even when covered, cropped to its frame, and print the PNG's path alone. NAME is an ID from the list, an app name with or without .exe, or text in a title or app name, ignoring case; an ID wins, then an exact app name, then the rest, each taking the frontmost window that is not minimized. Run from WSL through the shell bridge, the PNG goes to /tmp/compi-screenshots in that distribution and the path printed is the Linux one; otherwise to %TEMP%\\compi-screenshots. Needs no running Compi. --json returns {windows: [{id, app, pid, title, width, height, minimized}]}, or {path, window: {id, app, pid, title, width, height}} for a capture. Exits 1 with window_not_found when nothing matches, window_minimized for a minimized window (restore it first), capture_failed when Windows cannot draw it, and screenshot_unavailable on macOS and Linux. --connect is rejected.",
+      "example": "compi screenshot explorer",
       "action": null
     },
     {
