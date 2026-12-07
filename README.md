@@ -59,6 +59,6 @@ For a new release, update the version in the generator as well as importing that
 
 - Downloads and platform caveats are pinned to the published Compi 0.9.9 release.
 - Neutral is the default appearance. Warm Carbon uses the original semantic colors from Compi's `crates/compi-client/themes/warm-carbon.json`.
-- The workspace screenshot (`assets/workspace-full.png`) is a real capture of Compi 0.8.1 taken while building this page, still awaiting a 0.9.9 recapture; `workspace-chat.png`, `workspace-diff.png` and `workspace-browser.png` are crops of it. Recapture rather than edit them, and update the crops and the hero legend's pane widths (`--chat-span` and siblings in `style.css`) together.
-- `assets/compi-social-preview.png` is the 1280×640 social image used by both pages. It is identical to the product repository's `assets/compi-social-preview.png`.
+- The workspace screenshot (`assets/workspace-full.png`) is a real 3200×1800 capture of Compi 0.9.9 updating this page: the OMP thread, this site's build in a browser pane and the `index.html` diff of commit 285deca (`site-workspace.png` from the 0.9.9 shots, copied unchanged). `workspace-chat.png`, `workspace-diff.png` and `workspace-browser.png` are crops of its panes. Recapture rather than edit them, and update the crops and the hero legend's pane widths (`--sidebar-span`, `--chat-span` and siblings in `style.css`) together.
+- `assets/compi-social-preview.png` is the 1280×640 social image used by both pages: the top 3200×1600 of that capture, scaled down. Keep it identical to the product repository's `assets/compi-social-preview.png`.
 - Screenshots are not recolored by the page appearance toggle. On phones, wide captures pan sideways instead of shrinking. Scrolling remains native.
