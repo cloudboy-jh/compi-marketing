@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { marked } from 'marked';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.9.4';
+const version = '0.9.9';
 const sourceDir = join(root, 'content', version);
 const ref = `v${version}`;
 const repository = `https://github.com/cloudboy-jh/compi/blob/${ref}`;
@@ -25,9 +25,12 @@ function markdown(text, source = 'USAGE.md') {
   });
 }
 function bullet(label) {
-  const line = usage.split('\n').find(line => line.startsWith(`- **${label}:**`) || line.startsWith(`- **${label}** `));
-  assert(line, `Source bullet missing: ${label}`);
-  return line.slice(2);
+  const lines = usage.split('\n');
+  const start = lines.findIndex(line => line.startsWith(`- **${label}:**`) || line.startsWith(`- **${label}** `));
+  assert(start >= 0, `Source bullet missing: ${label}`);
+  let end = start + 1;
+  while (end < lines.length && lines[end].startsWith('  ')) end++;
+  return lines.slice(start, end).join('\n').slice(2);
 }
 function paragraph(prefix) {
   const paragraph = usage.split(/\n\s*\n/).find(part => part.startsWith(prefix));
@@ -50,7 +53,7 @@ const groups = [
   ['Workspaces and tabs', ['workspace', 'tab', 'group']],
   ['Panes', ['pane', 'split', 'layout', 'window']],
   ['Terminals', ['run', 'attach', 'detach']],
-  ['Views', ['files', 'edit', 'notes', 'diff', 'browse', 'chat', 'threads', 'settings', 'monitor']],
+  ['Views', ['files', 'edit', 'notes', 'diff', 'browse', 'chat', 'threads', 'settings', 'monitor', 'review']],
   ['Palette', ['command']],
   ['Other apps', ['screenshot']],
   ['Compi', ['theme', 'update', 'changes', 'help']],
@@ -67,7 +70,7 @@ const sections = [
 <h3>Your first workspace</h3><ol><li>Launch Compi and open the palette with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on macOS.</li><li>Choose <strong>New workspace</strong> to organize a project, then <strong>New terminal tab</strong> to start a shell.</li><li>Choose <strong>Split right</strong> or <strong>Split down</strong>. New tabs and splits inherit the focused terminal’s reported directory.</li></ol>
 ${code('compi split --right\ncompi --json pane list')}
 <p>Run those commands inside a Compi shell. Closing the app window keeps the server-owned shells running; closing a pane or restarting the server is different.</p>
-<p>On Windows, <strong>Settings → General → Shell</strong> selects Automatic, PowerShell or WSL. Automatic picks WSL for Linux-only folders and PowerShell elsewhere.</p>
+<p>On Windows, <strong>Settings → General → Shell</strong> selects Automatic, PowerShell or WSL. Automatic picks WSL for Linux-only folders and PowerShell elsewhere. PowerShell tabs run PowerShell 7 with your own profile when it is installed, else Windows PowerShell.</p>
 ${details('Using the palette and returning to the shell', `${bullet('The palette')}\n\n${bullet('Views in place')}`)}${sourceLink('INSTALLATION.md')}`,
   },
   {
@@ -84,15 +87,16 @@ ${details('Terminal scrolling and retained history', subsection(usage, '## Scrol
   {
     id: 'projects', title: 'Projects and the sidebar', content: `
 <p class="section-lead">Keep project folders, tabs and threads together in the sidebar.</p>
-<p>Add a project by opening a folder or cloning a Git URL. Saved projects remain visible without open tabs; Home holds tabs outside a saved project. Drag cards and projects to arrange them, and hover a card to see its panes.</p>
+<p>Add a project by opening a folder or cloning a Git URL. Saved projects remain visible without open tabs; Home holds tabs outside a saved project. Drag cards and projects to arrange them, hover a card to see its panes and models, and gather projects under a group heading you can fold.</p>
+<p>Shift-click or <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>-click tabs or sidebar cards to pick several, then right-click to combine them into one tab, add them to a tab group or move them to a workspace or new window.</p>
 <p>Choose Chat first or Terminal first at launch or under <strong>Settings → General → New tabs</strong>. Use <strong>Find file in project</strong> to search the selected tab’s project.</p>
-${details('Projects, tabs and sidebar cards', [bullet('Chat first or Terminal first'), bullet('Add project'), bullet('Sidebar'), bullet('New tabs and threads'), bullet('Sidebar cards'), bullet('Drag sidebar cards'), bullet('Find a file in the project')].join('\n\n'))}
+${details('Projects, tabs and sidebar cards', [bullet('Chat first or Terminal first'), bullet('Add project'), bullet('Sidebar'), bullet('New tabs and threads'), bullet('Pick several tabs'), bullet('Sidebar cards'), bullet('Sidebar models'), bullet('Drag sidebar cards'), bullet('Find a file in the project')].join('\n\n'))}
 ${details('Project settings', subsection(configuration, '## Projects'), 'CONFIGURATION.md')}${sourceLink('USAGE.md')}`,
   },
   {
     id: 'files', title: 'Files, editing and review', content: `
-<p class="section-lead">Open the project’s files where you are already working.</p>
-${code('compi files\ncompi edit\ncompi notes\ncompi diff')}
+<p class="section-lead">Open the project’s files where you are already working, and review what your agents changed and committed.</p>
+${code('compi files\ncompi edit\ncompi notes\ncompi diff\ncompi review')}
 <p>These open the relevant view in the current terminal’s pane while its shell keeps running underneath. <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> toggles back. A file path can be passed to <code>edit</code> or <code>notes</code>; a repository is required for <code>diff</code>.</p>
 <h3>Edit and read Markdown</h3><p>Use <strong>Edit / Read</strong> in a Markdown tab, or <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>E</kbd> while the file view owns the keyboard. Read uses the same buffer, including unsaved edits. <code>compi edit FILE</code> forces Edit; <code>compi notes FILE</code> opens Read.</p>
 <p>Save with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd>, find with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>F</kbd>. Markdown supports tables, tasks, callouts, wiki links, backlinks, Mermaid and LaTeX.</p>
@@ -103,14 +107,17 @@ ${details('Editor, previews, saves, conflicts and unsaved-edit recovery', bullet
 ${details('Opening files from the palette, terminal paths and image cards', [bullet('Open files from a terminal'), bullet('Open a file printed in a terminal'), bullet('Paste a screenshot or image')].join('\n\n'))}
 <h3>Diffs, staging and commits</h3><p>Use <strong>Changes</strong> or <code>compi diff</code> to review uncommitted work. <code>compi diff HEAD~1</code> opens a past commit, read-only, against its first parent. Unsaved buffer edits are not included in a disk-based diff.</p>
 <p>Stage a file or hunk, write a commit message and use <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd> to commit. <strong>Discard changes…</strong> is destructive and asks first; discarding an untracked file deletes it.</p>
-${details('Review, staging, commits and branch operations', [bullet('Review changes'), bullet('See changes while editing'), bullet('Stage and commit'), bullet('Branches, fetch, pull and push'), paragraph('`compi diff COMMIT`')].join('\n\n'))}${sourceLink('USAGE.md')}`,
+${details('Review, staging, commits and branch operations', [bullet('Review changes'), bullet('See changes while editing'), bullet('Stage and commit'), bullet('Branches, fetch, pull and push'), paragraph('`compi diff COMMIT`')].join('\n\n'))}
+<h3>Review what was committed</h3><p><strong>Review</strong> lists each project’s commits since you last clicked <strong>Mark reviewed</strong> on its line (the last 7 days the first time), newest first, under its uncommitted work. Each commit shows the mark of the agent that made it in a Compi chat, or the one a <code>Co-authored-by</code> line names. Click a commit to see what it changed in a Files pane beside Review.</p>
+<p>Open it from the palette (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>, or <kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd> on macOS), a project’s menu, a new thread’s <strong>Open here</strong> or <code>compi review</code>. <code>compi review list</code> prints the same list for scripts, without a window.</p>
+${details('Review rows, projects and the CLI', [bullet('Review what was committed'), paragraph('`compi review [PROJECT]`')].join('\n\n'))}${sourceLink('USAGE.md')}`,
   },
   {
     id: 'browser', title: 'Browser panes', content: `
 <p class="section-lead">Keep your local app or documentation beside its terminal.</p>
 ${code('compi browse\ncompi browse localhost:3000\ncompi browse https://docs.rs --down')}
-<p>The local-server example requires something listening on port 3000. With no URL, the browser home page lists responding local servers found in terminal output and the last five sites for the window.</p>
-<ul><li><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>L</kbd> or <kbd>F6</kbd> selects the address field; Enter navigates, Escape restores the current address.</li><li>Back, Forward and Reload/Stop use the pane’s toolbar.</li><li>Split, float, move or close it with the normal pane controls. Closing it does not stop a separate terminal’s server.</li><li><code>compi --json window list</code> reports page URL, title, loading address and errors.</li></ul>
+<p>The local-server example requires something listening on port 3000. With no URL, the browser home page lists responding local servers found in terminal output and the last five sites for the window, and <strong>Open a file…</strong> opens a file from this computer.</p>
+<ul><li><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>L</kbd> or <kbd>F6</kbd> selects the address field; Enter navigates, Escape restores the current address. A file path, including a drive, network or WSL path, opens that file.</li><li>Back, Forward and Reload/Stop use the pane’s toolbar.</li><li>Split, float, move or close it with the normal pane controls. Closing it does not stop a separate terminal’s server.</li><li><code>compi --json window list</code> reports page URL, title, loading address and errors.</li></ul>
 <div class="notice"><strong>A pane is not browser automation.</strong><p>Opening or navigating a Browser pane does not give an agent DOM inspection, screenshots or page automation. Those come from the agent’s own browser tools.</p></div>
 <p class="platform-note">Native macOS UI checks for ${version} remain unperformed, so browser panes and PDF/audio/video previews are not yet qualified on a Mac. Web-view behavior and supported media formats depend on the platform.</p>
 ${details('Browser toolbar, profile, home page and CLI behavior', [bullet('Open a web page beside a terminal'), bullet('Browser home page'), paragraph('`compi browse URL`')].join('\n\n'))}
@@ -118,13 +125,16 @@ ${details('When a dev server starts', subsection(configuration, '## Dev servers'
   },
   {
     id: 'chat', title: 'Chat with agents', content: `
-<p class="section-lead">Chat with OMP, Claude Code, Codex or OpenCode beside your terminals, files and diffs.</p>
-${code('compi chat\ncompi chat --agent claude\ncompi threads')}
+<p class="section-lead">Chat with OMP, Claude Code, Codex, OpenCode or Pi beside your terminals, files and diffs.</p>
+${code('compi chat\ncompi chat --agent pi\ncompi chat --folder . --prompt "Fix the failing test"\ncompi chat send ID "Run the tests too"\ncompi threads')}
 <p>Choose <strong>New chat</strong> in the palette or run <code>compi chat</code> in a Compi shell. New chats use the project’s agent when set, otherwise the default in <strong>Settings → General → Default agent</strong>; <code>--agent</code> selects one explicitly. Install the agent where the chat runs. Settings → Agents shows available installations and lets Windows users choose WSL or Windows.</p>
-<p>New chats start as drafts. Send a message to start a thread; reopen chats from <strong>Threads</strong> in the palette. <code>compi threads</code> lists them and <code>compi threads delete ID</code> deletes an ended thread’s saved transcript.</p>
-<p>Use <code>/providers</code>, <code>/login</code> and <code>/logout</code> for sign-in, and <code>/update</code> to update the agent from its chat. Available controls, models and sign-in options depend on the agent.</p>
-${details('Chat controls and thread drafts', [bullet('Chat with an agent'), bullet('New thread drafts'), bullet('Default agent'), paragraph('`compi chat`'), paragraph('`compi threads`')].join('\n\n'))}
-${details('Agent installations and sign-in', [bullet('Agents in WSL and Windows'), bullet('Model providers, sign-in and updates from the chat (every agent)'), bullet('OpenCode')].join('\n\n'))}
+<p>New chats start as drafts. Send a message to start a thread; reopen chats from <strong>Threads</strong> in the palette. A draft’s <strong>Open here</strong> list opens Terminal, Files, Changes, Review, Browser or Monitor in its place, and the return arrow brings back a new draft in the same folder with the same agent. <code>compi threads</code> lists threads and <code>compi threads delete ID</code> deletes an ended thread’s saved transcript.</p>
+<p>Use <code>/providers</code>, <code>/login</code> and <code>/logout</code> for sign-in, and <code>/update</code> to update the agent from its chat. Available controls, models and sign-in options depend on the agent: Pi never asks before it runs a tool, so its chats have no permissions control, and it signs in only in its own window.</p>
+<h3>Worktree threads</h3><p>In a Git repository, a new thread’s draft offers <strong>Local</strong> or <strong>Worktree</strong>. Local works in the existing checkout. Worktree creates a linked worktree under <code>~/.compi/worktrees</code> when you send the first message, from HEAD or a branch you pick, on a <code>compi/</code> branch named after the thread. Two agents can then work in one repository without sharing a checkout. <strong>New thread in this worktree</strong> starts another thread in the same one.</p>
+<p><strong>Settings → Chat → New threads in Git repos</strong> sets the default (Local); a project’s <strong>New threads’ checkout</strong> overrides it, and the draft’s choice overrides both. <strong>Resume…</strong> lists the agent’s sessions across the project’s main checkout and worktrees, labels their branches and opens the chosen one in its own worktree.</p>
+<h3>Hand work to a thread</h3><p>A script or another agent can start or prompt a native chat. <code>compi chat --folder PATH --prompt TEXT</code> opens a new thread tab in that folder and sends the first message, following the project’s Local or Worktree default. <code>compi chat send ID TEXT</code> sends to an open thread or draft, or to a saved thread whose tab was closed, without taking focus or replacing unsent text; take the ID from <strong>Copy thread ID</strong> on the sidebar card or from <code>compi --json threads</code>. Both return the thread ID once the daemon accepts the message, not when the agent finishes.</p>
+${details('Chat controls and thread drafts', [bullet('Chat with an agent'), bullet('New thread drafts'), bullet('Open here'), bullet('Default agent'), paragraph('`compi chat`'), paragraph('`compi chat --folder'), paragraph('`compi threads`')].join('\n\n'))}
+${details('Agent installations and sign-in', [bullet('Agents in WSL and Windows'), bullet('Choose a provider in an OMP chat'), bullet('Model providers, sign-in and updates from the chat (every agent)'), bullet('OpenCode'), bullet('Pi')].join('\n\n'))}
 ${details('Chat settings', subsection(configuration, '## Chat'), 'CONFIGURATION.md')}${sourceLink('USAGE.md')}`,
   },
   {
@@ -155,9 +165,11 @@ ${code('compi help\ncompi help pane\ncompi pane capture --help\ncompi --json hel
   {
     id: 'appearance', title: 'Appearance and settings', content: `
 <p class="section-lead">Configure the workspace without changing your tools.</p>
-<p><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>,</kbd> opens Settings as a pane. Search finds controls across every section. From a terminal, use <code>compi settings appearance</code>.</p>
-<p>Theme selects application and terminal colors together. Preview a tile, then <strong>Apply</strong> to keep it or <strong>Cancel</strong> to restore the current theme. An optional terminal-palette override lives under <strong>Advanced → Terminal colors</strong>.</p>
-<p>Transparency, blur, opacity and fonts are independent preferences. Choose <strong>Comfy</strong> for rounded panes and gutters or <strong>Compact</strong> for edge-to-edge terminal space.</p>
+<p><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>,</kbd> opens Settings as a pane. Pick a section in the top bar; each opens with a preview of what its settings do, and less common rows sit under <strong>Advanced</strong>. Search finds controls across every section. From a terminal, use <code>compi settings appearance</code>.</p>
+<p><strong>Appearance</strong> opens on the theme list. Choose <strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong> beside <strong>Theme</strong>, then preview one of the 58 bundled themes and apply or cancel it. <strong>Toggle light/dark theme</strong> in the palette (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>, or <kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> on macOS) flips between them. An optional terminal-palette override lives under <strong>Advanced → Terminal colors</strong>.</p>
+<p>Transparency, blur, opacity, fonts and interface and sidebar sizes are independent preferences. Choose <strong>Comfy</strong> for rounded panes and gutters or <strong>Compact</strong> for edge-to-edge terminal space.</p>
+<h3>Keyboard shortcuts</h3><p>The palette lists commands, with your five most recent first. <strong>Settings → Keyboard</strong> lists 50 shortcuts by category: search by command name or current key, click one and press the new keys. Use <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Cmd</kbd> or a function key so ordinary typing still reaches terminals. When the palette’s footer shows <strong>Change shortcut</strong>, <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Enter</kbd> opens that command’s binding. Other bindings still work and can be changed under <code>[keybindings]</code> in <code>config.toml</code>.</p>
+${details('Settings sections and the palette', `${bullet('Settings')}\n\n${bullet('The palette')}`)}
 ${details('Themes, fonts, imports, exports and configuration example', configuration.split('## Chat')[0].replace(/^# Appearance and configuration\s*/,''), 'CONFIGURATION.md')}
 ${details('Pane density and focus indicators', `${subsection(configuration,'## Pane density')}\n\n${subsection(configuration,'## Focus indicator')}`, 'CONFIGURATION.md')}
 ${details('Tab details', subsection(configuration,'## Tab details'), 'CONFIGURATION.md')}
@@ -171,7 +183,7 @@ ${details('Prompt styles, applying, backups and restoration', subsection(usage,'
 <p>Open <strong>Settings → Notifications</strong> or run <code>compi settings notifications</code>.</p>
 <div class="table-wrap"><table><thead><tr><th>Delivery</th><th>Behavior</th></tr></thead><tbody><tr><td>Automatic</td><td>In-app cards while Compi is active; system notifications while it is in the background.</td></tr><tr><td>In-app only</td><td>Cards inside Compi.</td></tr><tr><td>System only</td><td>Operating-system notifications.</td></tr><tr><td>Both</td><td>Both delivery paths for an eligible event.</td></tr></tbody></table></div>
 <p><strong>Needs attention</strong> is on; <strong>Finished</strong> is off by default. Failures, working and idle never notify, and reports from before Compi opened or reconnected are not replayed. Agent chats notify like terminals. The pane you are in notifies only after 30 seconds without input by default (<strong>Focused pane</strong>); <strong>Never</strong> keeps it quiet. Click a card or notification to return to its terminal; dismissing a card does not clear program status.</p>
-<p><strong>Notification sound</strong> starts Off; use <strong>Play</strong> to preview. On Windows choose Default, Message, Mail, Reminder or Text message; on macOS, Default or one of the alert sounds. Quiet modes and system notification-sound settings are respected. <strong>Send test</strong> exercises the current delivery settings.</p>
+<p>Choose a sound separately for <strong>Needs attention</strong> and <strong>Finished</strong>; both start Off. <strong>Play</strong> (or Right Arrow in a picker) previews without saving. Pick a bundled cue or a system sound, or <strong>Import sound…</strong> to add a WAV or MP3 of up to five seconds to both pickers. Removing an imported clip deletes Compi’s copy, leaves your original alone and turns off only the alerts that used it. <strong>Send test</strong> (also <strong>Test notification</strong> in the palette) checks delivery with the Needs attention sound.</p>
 <p class="platform-note">On macOS, notifications need Compi to run from its app bundle, and macOS asks for permission on the first one. Native macOS UI checks for ${version} remain unperformed.</p>
 ${details('Status lifecycle, indicator controls and notifications', subsection(usage,'## Program status').split('A shell function can report status too:')[0])}
 ${details('Status and notification configuration', `${subsection(configuration,'## Program status')}\n\n${subsection(configuration,'## Notifications')}`, 'CONFIGURATION.md')}${sourceLink('CONFIGURATION.md','#notifications')}`,
@@ -198,7 +210,7 @@ ${details('Process inspection, quitting and saved columns', [bullet('Inspect and
 <p class="section-lead">Check for updates, understand restarts and recover an installation.</p>
 ${code('compi update --check')}
 <p>Use <strong>Settings → Updates</strong> to check, download and install. Compi checks for updates by default; automatic downloads are off. Nothing installs, closes windows or restarts a daemon without your click.</p>
-<div class="notice"><strong>Windows users on 0.8.0 or 0.8.1: <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">use Compi ${version} Setup</a>.</strong><p>The in-app updater in those versions can hang and roll back. Updating restarts the local daemon and ends running shells and chats, so save your work first. The daemon protocol is 44 and the workspace format is 11. The local updater does not restart remote daemons; shells ended by the restart start fresh in their last directory when shown, without earlier output.</p><p>Windows users on 0.3.0 or earlier must also run Setup once to replace the old update helper.</p></div>
+<div class="notice"><strong>Windows users on 0.8.0 or 0.8.1: <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">use Compi ${version} Setup</a>.</strong><p>The in-app updater in those versions can hang and roll back. Updating restarts the local daemon and ends running shells and chats, so save your work first. The daemon protocol is 47 and the workspace format is 12; ${version} keeps 0.9.8’s protocol but does not qualify its daemon, so updating from 0.9.8 restarts it too. The local updater does not restart remote daemons; shells ended by the restart start fresh in their last directory when shown, without earlier output.</p><p>Windows users on 0.3.0 or earlier must also run Setup once to replace the old update helper.</p></div>
 ${details('Update flow and activation recovery', subsection(installation,'## Updates'), 'INSTALLATION.md')}
 ${details('Updating from a terminal', subsection(usage,'### Updating from the terminal'))}
 <h3>Repair and removal</h3>${markdown(subsection(installation,'## Repair and removal'), 'INSTALLATION.md')}
@@ -213,7 +225,7 @@ ${details('Updating from a terminal', subsection(usage,'### Updating from the te
 <h3>A pane is disconnected or already attached</h3><p>Use <strong>Reconnect window</strong> from the palette. It does not restart shells or steal another window’s attachment. Inspect <code>compi --json pane show</code> or open Diagnostics for the error. A process that ended is not restored merely by reconnecting.</p>
 <h3>A browser page will not load</h3><p>Check the address and that the local server is listening, then use Retry. The Windows browser needs WebView2. Native macOS UI checks for ${version} remain unperformed.</p>
 <h3>A file changed outside Compi</h3><p>Use the editor’s Reload / Keep mine / Overwrite choices deliberately. Recover unsaved buffers through <strong>Recover unsaved edits…</strong> in the palette. Do not discard a conflict just to clear the notice.</p>
-<h3>A notification makes no sound</h3><p>Check Notification sound and delivery in Notifications, preview with Play, then check the system’s notification sounds and quiet modes: Do Not Disturb or quiet hours on Windows, Focus or Compi’s <strong>Play sound for notifications</strong> switch on macOS. Supporting programs must report status; ordinary output does not create an event.</p>
+<h3>A notification makes no sound</h3><p>Check the <strong>Needs attention</strong> and <strong>Finished</strong> sounds and delivery in Notifications, preview with Play, then check the system’s notification sounds and quiet modes: Do Not Disturb or quiet hours on Windows, Focus or Compi’s <strong>Play sound for notifications</strong> switch on macOS. Bundled and imported cues stay silent where Windows cannot report Do Not Disturb, including Windows 10; choose a system sound there. Supporting programs must report status; ordinary output does not create an event.</p>
 <h3>Collect a useful bug report</h3><ul><li>Compi version, operating system and whether the affected shell/files are on the host, WSL or SSH.</li><li>The exact action, expected result, actual result and a short reproduction.</li><li><strong>Settings → Advanced → Performance → Copy diagnostics</strong>, or the palette’s Diagnostics action.</li><li>Relevant logs only, with tokens, private paths and other sensitive information removed.</li></ul>
 <p>Windows repair logs: <code>%LOCALAPPDATA%\\Compi\\doctor.log</code>. Setup logs are <code>installer.log</code> and <code>installer-msi.log</code> there. The update log is <code>.compi-update/update.log</code> in the install folder.</p>
 <p><a class="text-link" href="https://github.com/cloudboy-jh/compi/issues">Report an issue on GitHub ↗</a></p>`,
@@ -224,7 +236,7 @@ const content = sections.map(section=>`<section class="docs-section" id="${secti
 let head = index.match(/<head>[\s\S]*?<\/head>/)?.[0];
 assert(head, 'Homepage head missing');
 const docsTitle = `Compi documentation · ${version}`;
-const docsDescription = `Install and use Compi ${version}: workspaces, files and review, browser panes, agent chats, the compi CLI, notifications and troubleshooting.`;
+const docsDescription = `Install and use Compi ${version}: workspaces, projects, files and review, browser panes, agent chats and worktree threads, the compi CLI, notifications and troubleshooting.`;
 const docsUrl = 'https://compi.dev/docs.html';
 head = [
   [/<title>[\s\S]*?<\/title>/, `<title>${escape(docsTitle)}</title>`],
