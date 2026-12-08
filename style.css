@@ -18,12 +18,10 @@
   --shadow: #0006;
   --sans: 'IBM Plex Sans', Arial, sans-serif;
   --mono: 'IBM Plex Mono', Consolas, monospace;
-  /* The hero legend: pixel widths of the 3200px capture. The sidebar's column stays empty; the chat
-     column follows, then the right column split in two for the diff and the browser above it. */
-  --sidebar-span: 691fr;
-  --chat-span: 1501fr;
-  --diff-span: 504fr;
-  --browser-span: 504fr;
+  /* The hero legend: pixel widths of the 2400px capture, the chat column then the right column split in two. */
+  --chat-span: 790fr;
+  --diff-span: 805fr;
+  --browser-span: 805fr;
 }
 /* Exact semantic colors from compi-client/themes/warm-carbon.json. */
 :root[data-theme="warm-carbon"] {
@@ -99,8 +97,7 @@ h1 { font-size: clamp(46px, 6.4vw, 96px); line-height: 1; letter-spacing: -.055e
 .hero-shot { width: min(1520px, calc(100% - 48px)); margin: clamp(48px, 6vw, 80px) auto 0; }
 .shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #171717; box-shadow: 0 30px 80px var(--shadow); }
 .shot img { width: 100%; height: auto; }
-.pane-legend { display: grid; grid-template-columns: var(--sidebar-span) var(--chat-span) var(--diff-span) var(--browser-span); align-items: stretch; margin-top: 14px; font-size: 14px; }
-.pane-legend a:first-child { grid-column-start: 2; }
+.pane-legend { display: grid; grid-template-columns: var(--chat-span) var(--diff-span) var(--browser-span); margin-top: 14px; font-size: 14px; }
 .pane-legend a { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px 4px 0; border-top: 2px solid var(--line); color: var(--body); min-width: 0; }
 .pane-legend a + a { padding-left: 18px; }
 .pane-legend a:hover { border-top-color: var(--accent); color: var(--text); }
@@ -124,9 +121,6 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -.015
 .feature-tall { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
 .feature-review { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
 .feature-wide { grid-template-columns: 1fr; }
-/* Show the browser crop at its own size rather than stretching it across the section. */
-.feature-wide .shot { width: fit-content; max-width: 100%; }
-.feature-wide .shot img { width: auto; max-width: 100%; }
 .detail figcaption { margin-top: 14px; font: 12px/1.6 var(--mono); color: var(--muted); }
 .detail figcaption code { font-size: 1em; }
 .feature-copy { display: grid; gap: 18px; align-content: start; color: var(--body); max-width: 36em; }
@@ -199,7 +193,6 @@ footer { padding-block: 45px; border-top: 1px solid var(--line); }
   .feature-flip .detail { order: 0; }
   .feature-copy { max-width: 40em; }
   .pane-legend { grid-template-columns: 1fr; margin-top: 8px; }
-  .pane-legend a:first-child { grid-column-start: auto; }
   .pane-legend a, .pane-legend a + a { padding: 12px 0; border-top-width: 1px; }
 }
 @media (max-width: 760px) {
