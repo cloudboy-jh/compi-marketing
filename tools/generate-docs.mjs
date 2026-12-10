@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { marked } from 'marked';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.10.0';
+const version = '0.10.1';
 const sourceDir = join(root, 'content', version);
 const ref = `v${version}`;
 const repository = `https://github.com/cloudboy-jh/compi/blob/${ref}`;
@@ -210,7 +210,7 @@ ${details('Process inspection, quitting and saved columns', [bullet('Inspect and
 <p class="section-lead">Check for updates, understand restarts and recover an installation.</p>
 ${code('compi update --check')}
 <p>Use <strong>Settings → Updates</strong> to check, download and install. Compi checks for updates by default; automatic downloads are off. Nothing installs, closes windows or restarts a daemon without your click.</p>
-<div class="notice"><strong>Windows users on 0.8.0 or 0.8.1: <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">use Compi ${version} Setup</a>.</strong><p>The in-app updater in those versions can hang and roll back. Updating restarts the local daemon and ends running shells and chats, so save your work first. The daemon protocol changed to 49; the workspace format stays 12. The local updater does not restart remote daemons; shells ended by the restart start fresh in their last directory when shown, without earlier output.</p><p>Windows users on 0.3.0 or earlier must also run Setup once to replace the old update helper.</p></div>
+<div class="notice"><strong>Windows users on 0.9.9 or earlier: if Settings → Updates stops at “Daemon-owned work changed since review”, <a href="https://github.com/cloudboy-jh/compi/releases/download/${ref}/Compi-${version}-Setup.exe">run Compi ${version} Setup</a> once.</strong><p>From ${version} on, in-app updates do not have this problem. On 0.8.0 or 0.8.1, use Setup too: their in-app updater can hang and roll back. Updating restarts the local daemon and ends running shells and chats, so save your work first. The daemon protocol changed to 49; the workspace format stays 12. The local updater does not restart remote daemons; shells ended by the restart start fresh in their last directory when shown, without earlier output.</p><p>Windows users on 0.3.0 or earlier must also run Setup once to replace the old update helper.</p></div>
 ${details('Update flow and activation recovery', subsection(installation,'## Updates'), 'INSTALLATION.md')}
 ${details('Updating from a terminal', subsection(usage,'### Updating from the terminal'))}
 <h3>Repair and removal</h3>${markdown(subsection(installation,'## Repair and removal'), 'INSTALLATION.md')}
