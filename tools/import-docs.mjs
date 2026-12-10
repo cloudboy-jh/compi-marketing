@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
 const repository = process.argv[2];
-const ref = process.argv[3] ?? 'v0.9.9';
+const ref = process.argv[3] ?? 'v0.10.0';
 if (!repository || !/^v\d+\.\d+\.\d+$/.test(ref)) {
-  throw new Error('Usage: node tools/import-docs.mjs COMPI_REPOSITORY v0.9.9');
+  throw new Error('Usage: node tools/import-docs.mjs COMPI_REPOSITORY v0.10.0');
 }
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const version = ref.slice(1);
