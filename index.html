@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151515">
-<meta name="description" content="A workspace for you and your agents. Run your preferred agents, chat with them, review their changes in a diff and check the running app in a browser pane, beside persistent terminals.">
+<meta name="description" content="Compi is a native terminal workspace for Windows and macOS. Run coding agents in separate Git worktrees, review diffs and preview your app beside the terminal.">
 <link rel="canonical" href="https://compi.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Compi">
 <meta property="og:url" content="https://compi.dev/">
 <meta property="og:title" content="Compi · A workspace for you and your agents">
-<meta property="og:description" content="Run your preferred agents, chat with them, review their changes and check the running app in one native workspace.">
+<meta property="og:description" content="Run coding agents in separate Git worktrees. Review the diff and try the app beside your terminal on Windows or macOS.">
 <meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Compi: A workspace for you and your agents. A Compi window with an OMP chat, a browser preview and a diff.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compi · A workspace for you and your agents">
-<meta name="twitter:description" content="Run your preferred agents, chat with them, review their changes and check the running app in one native workspace.">
+<meta name="twitter:description" content="Run coding agents in separate Git worktrees. Review the diff and try the app beside your terminal on Windows or macOS.">
 <meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
 <meta name="twitter:image:alt" content="Compi: A workspace for you and your agents. A Compi window with an OMP chat, a browser preview and a diff.">
 <link rel="icon" href="assets/Compi-desktopappicon-v4.ico?v=neutral-eye" sizes="any">
@@ -36,17 +36,17 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-intro wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Compi 0.10.1 · Windows &amp; macOS · Open source</p>
+      <p class="eyebrow">Compi 0.10.5 · Windows &amp; macOS · Open source</p>
       <h1 id="hero-title">A workspace for you and your agents.</h1>
     </div>
     <div class="hero-side">
-      <p class="lead">Run your preferred agents, discuss the work in native chat, inspect their changes in a diff and view the running app in a browser pane. One native workspace, beside the terminals doing the work.</p>
+      <p class="lead">Run a coding agent in chat or a terminal. Review the diff and try the app in a browser pane, side by side. Close the window and your shells and chats keep running.</p>
       <div class="actions" id="downloads">
-        <a class="button" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.1/Compi-0.10.1-Setup.exe">Download for Windows</a>
-        <a class="button secondary" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.1/Compi-0.10.1-macOS-arm64.dmg">Download for macOS</a>
+        <a class="button" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.5/Compi-0.10.5-Setup.exe">Download for Windows</a>
+        <a class="button secondary" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.5/Compi-0.10.5-macOS-arm64.dmg">Download for macOS</a>
       </div>
       <div class="install-notes">
-        <p>Windows x64, with your PowerShell 7 when installed, WSL2 optional for Linux shells · Apple Silicon, macOS 14+</p>
+        <p>Windows x64 (WSL2 optional) · macOS 14+ on Apple Silicon</p>
         <p>Windows builds are unsigned. The macOS app is ad-hoc signed, not notarized. Your OS may warn on first launch. <a href="/docs.html#get-started">Installation help</a></p>
       </div>
     </div>
@@ -58,7 +58,7 @@
       <a href="#review"><span class="pane-index">02</span><span><strong>Diff · index.html</strong><span>Bottom right: its uncommitted changes</span></span></a>
       <a href="#preview"><span class="pane-index">03</span><span><strong>Browser · localhost</strong><span>Top right: the page, served locally</span></span></a>
     </nav>
-    <figcaption class="wrap"><span>This page, built in Compi 0.9.9. Captured from a real session, not a mockup.</span><a href="assets/workspace-full.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+    <figcaption class="wrap"><span>Building this page in Compi 0.9.9.</span><a href="assets/workspace-full.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
   </figure>
 </section>
 
@@ -73,14 +73,13 @@
       <figcaption><span>OMP in Compi’s native chat, working on this page.</span></figcaption>
     </figure>
     <div class="feature-copy">
-      <p class="feature-lead">Chat with OMP, Claude Code, Codex, OpenCode and Pi in a native view, alongside the terminals doing the work.</p>
-      <h3>Native chat, with your agent</h3>
-      <p><code>compi chat</code> or <strong>New chat</strong> in the palette starts a conversation with your default agent. Choose a different agent for a project or a single chat. Sign in and update agents from the chat, and reopen conversations from <strong>Threads</strong>.</p>
-      <p>Each agent keeps its own models, sessions and sign-ins. Compi supplies the view and runs chats in its background server, so work keeps going when you close the window.</p>
+      <p class="feature-lead">Use OMP, Claude Code, Codex, OpenCode or Pi in native chat. Run any other command-line agent in a terminal.</p>
+      <h3>Start with your project</h3>
+      <p>Choose <strong>New chat</strong> or run <code>compi chat</code>. Pick an installed agent for this thread or use the project default. Each agent keeps its own models, sessions and sign-ins.</p>
       <h3>Two agents, one repository</h3>
-      <p>In a Git repository, start a thread in its own worktree: a separate checkout on a branch named after the thread. Two agents can work side by side without sharing a checkout, and each thread’s files, diffs and commits stay apart.</p>
-      <p>Scripts and other agents can hand work over: <code>compi chat --folder PATH --prompt TEXT</code> starts a thread in a project, and <code>compi chat send ID TEXT</code> adds to an open one.</p>
-      <p class="boundary">Other terminal agents still run in a Compi terminal and can use the same CLI.</p>
+      <p>Ask one agent to fix a bug while another builds a feature. Choose <strong>Worktree</strong> for each thread to give it a separate branch and checkout. Click a file link in chat to open the copy that agent edited.</p>
+      <h3>Hand off a task without switching tabs</h3>
+      <p>Add <code>--background --worktree</code> to <code>compi chat --folder . --prompt "Review the tests"</code>. You keep focus and get a thread ID. Use <code>compi threads status ID</code> to check progress or <code>compi chat send ID TEXT</code> to follow up.</p>
       <a class="text-link" href="/docs.html#chat">How chat works ↗</a>
     </div>
   </div>
@@ -98,11 +97,10 @@
         <figcaption><span>The uncommitted diff of this page’s <code>index.html</code>.</span></figcaption>
       </figure>
       <div class="feature-copy">
-        <p class="feature-lead">An agent’s report says what it meant to do. The diff shows what it did. Keep both on screen.</p>
+        <p class="feature-lead">Keep the conversation beside the diff. Check each edit and stage only the hunks you want to ship.</p>
         <ul class="facts">
           <li><strong>Changes</strong> lists unstaged and staged files with their line counts. Each file flips between Edit and Diff at the same line.</li>
-          <li>Stage a file or a single hunk, write the message and commit without leaving the workspace.</li>
-          <li><strong>Review</strong> lists each project’s commits since you last marked it reviewed, with the agent that made each. <code>compi review list</code> prints it for scripts.</li>
+          <li><strong>Review</strong> shows commits since your last review and credits agents when attribution is available. Select a commit to see its diff.</li>
           <li><code>compi diff</code> lets an agent bring its changes to you; <code>compi diff HEAD~1</code> opens a past commit, read-only.</li>
         </ul>
         <p class="boundary">The diff reads files on disk. Unsaved editor changes are not part of it.</p>
@@ -115,7 +113,7 @@
 <section class="chapter wrap" id="preview" aria-labelledby="preview-title">
   <div class="chapter-head">
     <p class="chapter-index">03 / Preview</p>
-    <h2 id="preview-title">The running app, next to the terminal running it.</h2>
+    <h2 id="preview-title">Try the app beside its logs.</h2>
   </div>
   <div class="feature feature-wide">
     <figure class="detail">
@@ -124,7 +122,7 @@
     </figure>
     <div class="feature-copy feature-columns">
       <p class="feature-lead"><code>compi browse 5173</code> opens your dev server in a Browser pane beside the terminal. It splits, floats and moves like any other pane.</p>
-      <p>When a terminal prints a local address, Compi can offer to open it. An empty Browser pane lists the local servers your terminals printed and your recent sites. Pages use the system web view and one persistent profile, so sign-ins stay.</p>
+      <p>Open a local address straight from terminal output, or pick it from a new Browser pane alongside your recent sites. The system web view shares a persistent profile across panes.</p>
       <p class="boundary">A Browser pane shows the page to you. It does not give an agent DOM access, screenshots or automation; those come from the agent’s own browser tools.</p>
       <a class="text-link" href="/docs.html#browser">Browser panes ↗</a>
     </div>
@@ -146,16 +144,16 @@
         <p class="lifecycle-note">Closing the window keeps processes running. Restarting the server or rebooting ends them, and an update that needs a restart asks first.</p>
       </div>
       <div class="command-board">
-        <div class="command-head"><span>From any Compi shell</span><button class="copy js-only" id="copy-example" type="button" aria-label="Copy the CLI commands">Copy</button></div>
+        <div class="command-head"><span>In a Git project</span><button class="copy js-only" id="copy-example" type="button" aria-label="Copy the CLI commands">Copy</button></div>
         <ol class="commands">
           <li><span class="label">Inspect the workspace</span><code>compi --json pane list</code></li>
           <li><span class="label">Make room</span><code>compi split --right</code></li>
-          <li><span class="label">Read another terminal</span><code>compi pane capture --scope scrollback</code></li>
-          <li><span class="label">Show the changes</span><code>compi diff</code></li>
-          <li><span class="label">Hand work to a thread</span><code>compi chat --folder . --prompt "Fix the failing test"</code></li>
-          <li><span class="label">Open the app</span><code>compi browse 5173</code></li>
+          <li><span class="label">Read terminal history</span><code>compi pane capture --scope scrollback</code></li>
+          <li><span class="label">List commits awaiting review</span><code>compi review list .</code></li>
+          <li><span class="label">Ask for a second opinion</span><code>compi chat --folder . --prompt "Review the last commit for missing tests." --background</code></li>
+          <li><span class="label">Inspect that commit</span><code>compi diff HEAD</code></li>
         </ol>
-        <p class="command-foot">Any agent that can run shell commands can use these. Inside a Compi shell, <code>compi</code> is on <code>PATH</code> and knows its pane; <code>--json</code> returns structured results. Confirmations for closing live work stay in place.</p>
+        <p class="command-foot">Run these in a Compi shell with a chat agent installed. Any agent that can run shell commands can use the same CLI. Add <code>--json</code> for structured results.</p>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -165,19 +163,19 @@
 
 <section class="get wrap" aria-labelledby="get-title">
   <div>
-    <h2 id="get-title">Get Compi 0.10.1.</h2>
-    <p>Free and open source under MIT. Updates install from inside the app, with your consent. On Windows, update from 0.8.0 or 0.8.1 using the Setup download.</p>
+    <h2 id="get-title">Get Compi 0.10.5.</h2>
+    <p>Free and open source under MIT. Save your work before updating: this release restarts the local server and ends running shells and chats.</p>
   </div>
   <div class="get-actions">
     <div class="actions">
-      <a class="button" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.1/Compi-0.10.1-Setup.exe">Download for Windows</a>
-      <a class="button secondary" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.1/Compi-0.10.1-macOS-arm64.dmg">Download for macOS</a>
+      <a class="button" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.5/Compi-0.10.5-Setup.exe">Download for Windows</a>
+      <a class="button secondary" href="https://github.com/cloudboy-jh/compi/releases/download/v0.10.5/Compi-0.10.5-macOS-arm64.dmg">Download for macOS</a>
     </div>
     <ul class="doc-links">
       <li><a href="/docs.html#get-started">Install and first steps</a></li>
       <li><a href="/docs.html#agents">Work with agents</a></li>
       <li><a href="/docs.html#cli-reference">Command reference</a></li>
-      <li><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.1">Release notes 0.10.1 ↗</a></li>
+      <li><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release notes 0.10.5 ↗</a></li>
     </ul>
   </div>
 </section>

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { marked } from 'marked';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.10.1';
+const version = '0.10.5';
 const sourceDir = join(root, 'content', version);
 const ref = `v${version}`;
 const repository = `https://github.com/cloudboy-jh/compi/blob/${ref}`;
@@ -132,8 +132,9 @@ ${code('compi chat\ncompi chat --agent pi\ncompi chat --folder . --prompt "Fix t
 <p>Use <code>/providers</code>, <code>/login</code> and <code>/logout</code> for sign-in, and <code>/update</code> to update the agent from its chat. Available controls, models and sign-in options depend on the agent: Pi never asks before it runs a tool, so its chats have no permissions control, and it signs in only in its own window.</p>
 <h3>Worktree threads</h3><p>In a Git repository, a new thread’s draft offers <strong>Local</strong> or <strong>Worktree</strong>. Local works in the existing checkout. Worktree creates a linked worktree under <code>~/.compi/worktrees</code> when you send the first message, from HEAD or a branch you pick, on a <code>compi/</code> branch named after the thread. Two agents can then work in one repository without sharing a checkout. <strong>New thread in this worktree</strong> starts another thread in the same one.</p>
 <p><strong>Settings → Chat → New threads in Git repos</strong> sets the default (Local); a project’s <strong>New threads’ checkout</strong> overrides it, and the draft’s choice overrides both. <strong>Resume…</strong> lists the agent’s sessions across the project’s main checkout and worktrees, labels their branches and opens the chosen one in its own worktree.</p>
-<h3>Hand work to a thread</h3><p>A script or another agent can start or prompt a native chat. <code>compi chat --folder PATH --prompt TEXT</code> opens a new thread tab in that folder and sends the first message, following the project’s Local or Worktree default. <code>compi chat send ID TEXT</code> sends to an open thread or draft, or to a saved thread whose tab was closed, without taking focus or replacing unsent text; take the ID from <strong>Copy thread ID</strong> on the sidebar card or from <code>compi --json threads</code>. Both return the thread ID once the daemon accepts the message, not when the agent finishes.</p>
-${details('Chat controls and thread drafts', [bullet('Chat with an agent'), bullet('New thread drafts'), bullet('Open here'), bullet('Default agent'), paragraph('`compi chat`'), paragraph('`compi chat --folder'), paragraph('`compi threads`')].join('\n\n'))}
+<h3>Hand work to a thread</h3><p>Use <code>compi chat --folder PATH --prompt TEXT</code> to start a thread. Add <code>--background</code> to keep focus in your current tab and <code>--worktree</code> to use a separate Git checkout from HEAD. Without <code>--worktree</code>, the project’s Local or Worktree default applies.</p>
+<p>The command returns a thread ID when Compi accepts the prompt. Use <code>compi threads status ID</code> to check progress and reported context usage, or <code>compi threads stop ID</code> to interrupt the current turn without closing the thread.</p>
+${details('Chat controls and thread drafts', [bullet('Chat with an agent'), bullet('New thread drafts'), bullet('Open here'), bullet('Default agent'), paragraph('`compi chat`'), paragraph('`compi chat --folder'), paragraph('- `--title NAME`'), paragraph('`compi chat send ID'), paragraph('`compi threads`')].join('\n\n'))}
 ${details('Agent installations and sign-in', [bullet('Agents in WSL and Windows'), bullet('Choose a provider in an OMP chat'), bullet('Model providers, sign-in and updates from the chat (every agent)'), bullet('OpenCode'), bullet('Pi')].join('\n\n'))}
 ${details('Chat settings', subsection(configuration, '## Chat'), 'CONFIGURATION.md')}${sourceLink('USAGE.md')}`,
   },
