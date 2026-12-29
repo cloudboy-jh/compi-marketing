@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Projects group tabs and threads by folder. Home holds tabs outside saved projects.">
+<link rel="canonical" href="https://compi.dev/guide/projects">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Compi">
+<meta property="og:url" content="https://compi.dev/guide/projects">
+<meta property="og:title" content="Projects and the sidebar · Compi documentation 0.10.5">
+<meta property="og:description" content="Projects group tabs and threads by folder. Home holds tabs outside saved projects.">
+<meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects and the sidebar · Compi documentation 0.10.5">
+<meta name="twitter:description" content="Projects group tabs and threads by folder. Home holds tabs outside saved projects.">
+<meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta name="twitter:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<link rel="icon" href="/assets/eye.ico" sizes="16x16 32x32 48x48">
+<script>try{const t=localStorage.getItem('compi-appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@650;800&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=6">
+<title>Projects and the sidebar · Compi documentation 0.10.5</title>
+<link rel="stylesheet" href="/docs.css?v=3">
+</head>
+<body class="docs-page"><a class="skip" href="#docs-main">Skip to documentation</a>
+<header class="site-header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Compi home"><img src="/assets/eye.png" width="38" height="38" alt=""><span>Compi</span></a>
+    <nav aria-label="Main navigation">
+      <a class="features-link" href="/#tour">Features</a>
+      <a class="docs-header-link" aria-current="page" href="/docs.html">Docs</a>
+      <a href="https://github.com/cloudboy-jh/compi" aria-label="GitHub"><img class="github" src="/assets/mark-github.svg" width="19" height="19" alt=""><span>GitHub</span></a>
+      <label class="appearance js-only">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>
+        <select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+<aside class="docs-sidebar" aria-label="Documentation tools">
+  <div class="docs-search js-only" role="search">
+    <div class="search-field"><input type="search" id="docs-search" aria-label="Search all chapters" placeholder="Search the guide" aria-keyshortcuts="/" autocomplete="off" aria-controls="search-results"><kbd>/</kbd><button id="clear-search" aria-label="Clear search" hidden>×</button></div>
+    <div id="search-status" role="status"></div>
+    <nav id="search-results" aria-label="Search results" hidden></nav>
+  </div>
+  <details class="docs-contents" id="docs-contents" open><summary>Chapters</summary><nav aria-label="Guide chapters"><div><strong>Start here</strong><a href="/docs.html" data-doc-link="get-started">Get started</a>
+<a href="/guide/workspaces.html" data-doc-link="workspaces">Workspaces and panes</a>
+<a href="/guide/projects.html" data-doc-link="projects" aria-current="page">Projects and the sidebar</a></div>
+<div><strong>Daily work</strong><a href="/guide/chat.html" data-doc-link="chat">Chat with agents</a>
+<a href="/guide/agents.html" data-doc-link="agents">Work with agents</a>
+<a href="/guide/files.html" data-doc-link="files">Files, editing and review</a>
+<a href="/guide/browser.html" data-doc-link="browser">Browser panes</a>
+<a href="/guide/notifications.html" data-doc-link="notifications">Status and notifications</a></div>
+<div><strong>Tools</strong><a href="/guide/appearance.html" data-doc-link="appearance">Appearance and settings</a>
+<a href="/guide/monitor.html" data-doc-link="monitor">Monitor</a>
+<a href="/guide/remote.html" data-doc-link="remote">Remote access</a>
+<a href="/guide/cli-reference.html" data-doc-link="cli-reference">Command reference</a></div>
+<div><strong>Support</strong><a href="/guide/updates.html" data-doc-link="updates">Updates and repair</a>
+<a href="/guide/troubleshooting.html" data-doc-link="troubleshooting">Troubleshooting</a></div></nav></details>
+</aside>
+<main id="docs-main">
+  <article id="projects" class="docs-section">
+    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Compi 0.10.5</a> <span>Field guide</span><h1>Projects and the sidebar</h1></div></header>
+    <p class="section-lead">Projects group tabs and threads by folder. Home holds tabs outside saved projects.</p>
+<h2 id="add-a-project">Add a project<a class="heading-link" href="#add-a-project" aria-label="Link to this section">#</a></h2>
+<p>Click the sidebar’s folder-plus button. Choose <strong>Open folder</strong> or <strong>Clone from URL</strong> (HTTPS or SSH). Adding a project doesn’t open a tab.</p>
+<ul>
+<li><strong>Ctrl+T</strong> (<strong>Cmd+T</strong> on Mac) opens a shell or chat draft. Set the default in <strong>Settings → General → New tabs</strong>.</li>
+<li>Hover a card to see its panes. Shift-click or Ctrl/Cmd-click cards, then right-click to combine, group or move them.</li>
+<li>Use <strong>Find file in project</strong> to search the selected project.</li>
+</ul>
+<h2 id="navigate-from-the-shell">Navigate from the shell<a class="heading-link" href="#navigate-from-the-shell" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>compi z</code></td>
+<td>Filter visited folders in Bash, Zsh or PowerShell. Press Enter to switch.</td>
+</tr>
+<tr>
+<td><code>compi tree</code></td>
+<td>Browse from Bash or Zsh, then choose <strong>Enter folder</strong>.</td>
+</tr>
+</tbody></table>
+<p><strong>Jump to project…</strong> opens a new tab instead of changing the current directory.</p>
+
+    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md#projects">Projects ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/USAGE.md#files-and-projects-in-the-terminal">Files and projects in the terminal ↗</a></div>
+  </article>
+  <nav class="chapter-turn" aria-label="Adjacent chapters"><a rel="prev" href="/guide/workspaces.html"><small>← Previous</small>Workspaces and panes</a><a rel="next" href="/guide/chat.html"><small>Next →</small>Chat with agents</a></nav>
+  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user">Release source · 77d6899</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
+</main>
+</div>
+<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release 0.10.5</a></div></div></footer>
+<script src="/theme.js" defer></script><script src="/docs.js?v=3" defer></script>
+</body></html>

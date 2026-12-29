@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="First check where the affected shell or chat runs: Windows, WSL, macOS or SSH.">
+<link rel="canonical" href="https://compi.dev/guide/troubleshooting">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Compi">
+<meta property="og:url" content="https://compi.dev/guide/troubleshooting">
+<meta property="og:title" content="Troubleshooting · Compi documentation 0.10.5">
+<meta property="og:description" content="First check where the affected shell or chat runs: Windows, WSL, macOS or SSH.">
+<meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting · Compi documentation 0.10.5">
+<meta name="twitter:description" content="First check where the affected shell or chat runs: Windows, WSL, macOS or SSH.">
+<meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta name="twitter:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<link rel="icon" href="/assets/eye.ico" sizes="16x16 32x32 48x48">
+<script>try{const t=localStorage.getItem('compi-appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@650;800&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=6">
+<title>Troubleshooting · Compi documentation 0.10.5</title>
+<link rel="stylesheet" href="/docs.css?v=3">
+</head>
+<body class="docs-page"><a class="skip" href="#docs-main">Skip to documentation</a>
+<header class="site-header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Compi home"><img src="/assets/eye.png" width="38" height="38" alt=""><span>Compi</span></a>
+    <nav aria-label="Main navigation">
+      <a class="features-link" href="/#tour">Features</a>
+      <a class="docs-header-link" aria-current="page" href="/docs.html">Docs</a>
+      <a href="https://github.com/cloudboy-jh/compi" aria-label="GitHub"><img class="github" src="/assets/mark-github.svg" width="19" height="19" alt=""><span>GitHub</span></a>
+      <label class="appearance js-only">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>
+        <select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+<aside class="docs-sidebar" aria-label="Documentation tools">
+  <div class="docs-search js-only" role="search">
+    <div class="search-field"><input type="search" id="docs-search" aria-label="Search all chapters" placeholder="Search the guide" aria-keyshortcuts="/" autocomplete="off" aria-controls="search-results"><kbd>/</kbd><button id="clear-search" aria-label="Clear search" hidden>×</button></div>
+    <div id="search-status" role="status"></div>
+    <nav id="search-results" aria-label="Search results" hidden></nav>
+  </div>
+  <details class="docs-contents" id="docs-contents" open><summary>Chapters</summary><nav aria-label="Guide chapters"><div><strong>Start here</strong><a href="/docs.html" data-doc-link="get-started">Get started</a>
+<a href="/guide/workspaces.html" data-doc-link="workspaces">Workspaces and panes</a>
+<a href="/guide/projects.html" data-doc-link="projects">Projects and the sidebar</a></div>
+<div><strong>Daily work</strong><a href="/guide/chat.html" data-doc-link="chat">Chat with agents</a>
+<a href="/guide/agents.html" data-doc-link="agents">Work with agents</a>
+<a href="/guide/files.html" data-doc-link="files">Files, editing and review</a>
+<a href="/guide/browser.html" data-doc-link="browser">Browser panes</a>
+<a href="/guide/notifications.html" data-doc-link="notifications">Status and notifications</a></div>
+<div><strong>Tools</strong><a href="/guide/appearance.html" data-doc-link="appearance">Appearance and settings</a>
+<a href="/guide/monitor.html" data-doc-link="monitor">Monitor</a>
+<a href="/guide/remote.html" data-doc-link="remote">Remote access</a>
+<a href="/guide/cli-reference.html" data-doc-link="cli-reference">Command reference</a></div>
+<div><strong>Support</strong><a href="/guide/updates.html" data-doc-link="updates">Updates and repair</a>
+<a href="/guide/troubleshooting.html" data-doc-link="troubleshooting" aria-current="page">Troubleshooting</a></div></nav></details>
+</aside>
+<main id="docs-main">
+  <article id="troubleshooting" class="docs-section">
+    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Compi 0.10.5</a> <span>Field guide</span><h1>Troubleshooting</h1></div><img src="/assets/guide/troubleshooting.webp" width="294" height="292" alt=""></header>
+    <p class="section-lead">First check where the affected shell or chat runs: Windows, WSL, macOS or SSH.</p>
+<h2 id="windows-cannot-start-a-shell">Windows cannot start a shell<a class="heading-link" href="#windows-cannot-start-a-shell" aria-label="Link to this section">#</a></h2>
+<p>Check <strong>Settings → General → Shell</strong>. For WSL, start your default WSL2 distribution. For portable installs, extract the whole ZIP. Otherwise try <a href="/guide/updates.html#repair-and-removal">Repair Compi</a>.</p>
+<h2 id="a-chat-will-not-start">A chat will not start<a class="heading-link" href="#a-chat-will-not-start" aria-label="Link to this section">#</a></h2>
+<p>Check <strong>Settings → Agents</strong>. Install the agent in the selected environment.</p>
+<h2 id="an-agent-cannot-find-compi">An agent cannot find compi<a class="heading-link" href="#an-agent-cannot-find-compi" aria-label="Link to this section">#</a></h2>
+<p>Run it in a Compi terminal or chat. Check whether WSL’s <code>/etc/profile</code> resets <code>PATH</code>. Outside Compi, <a href="/guide/cli-reference.html#choose-the-exact-target">select an instance</a>.</p>
+<h2 id="a-pane-is-disconnected-or-already-attached">A pane is disconnected or already attached<a class="heading-link" href="#a-pane-is-disconnected-or-already-attached" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Reconnect window</strong>. This won’t take another window’s attachment or restart an ended process. Check <strong>Diagnostics</strong> or <code>compi --json pane show</code>.</p>
+<h2 id="a-browser-page-will-not-load">A browser page will not load<a class="heading-link" href="#a-browser-page-will-not-load" aria-label="Link to this section">#</a></h2>
+<p>Check the URL and server, then retry. Windows needs WebView2.</p>
+<h2 id="a-file-changed-outside-compi">A file changed outside Compi<a class="heading-link" href="#a-file-changed-outside-compi" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Reload</strong>, <strong>Keep mine</strong> or <strong>Overwrite</strong> carefully. Use <strong>Recover unsaved edits…</strong> before discarding changes.</p>
+<h2 id="a-notification-makes-no-sound">A notification makes no sound<a class="heading-link" href="#a-notification-makes-no-sound" aria-label="Link to this section">#</a></h2>
+<p>Preview the event sound and check delivery, system volume and quiet modes. Use a system sound on Windows 10 or when Compi can’t detect Do Not Disturb. On Mac, check <strong>Play sound for notifications</strong>.</p>
+<h2 id="collect-a-useful-bug-report">Collect a useful bug report<a class="heading-link" href="#collect-a-useful-bug-report" aria-label="Link to this section">#</a></h2>
+<p><a href="https://github.com/cloudboy-jh/compi/issues">Report the issue</a> with your version, OS, steps, expected result and actual result. Use <strong>Copy diagnostics</strong> and remove tokens and private paths.</p>
+<p>Windows logs: <code>doctor.log</code>, <code>installer.log</code> and <code>installer-msi.log</code> in <code>%LOCALAPPDATA%\Compi</code>. Update logs: <code>.compi-update/update.log</code> in the install folder.</p>
+
+    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/INSTALLATION.md#repair-and-removal">Repair and removal ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md#notifications">Notifications ↗</a></div>
+  </article>
+  <nav class="chapter-turn" aria-label="Adjacent chapters"><a rel="prev" href="/guide/updates.html"><small>← Previous</small>Updates and repair</a></nav>
+  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user">Release source · 77d6899</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
+</main>
+</div>
+<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release 0.10.5</a></div></div></footer>
+<script src="/theme.js" defer></script><script src="/docs.js?v=3" defer></script>
+</body></html>

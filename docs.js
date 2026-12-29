@@ -3,104 +3,111 @@
   const input = document.getElementById('docs-search');
   const clear = document.getElementById('clear-search');
   const status = document.getElementById('search-status');
-  const empty = document.getElementById('no-results');
-  const reset = document.getElementById('reset-search');
-  const main = document.getElementById('docs-main');
+  const results = document.getElementById('search-results');
   const contents = document.getElementById('docs-contents');
   const mobile = matchMedia('(max-width: 900px)');
-  const sections = [...document.querySelectorAll('[data-doc-section]')];
-  const links = [...document.querySelectorAll('[data-doc-link]')];
-  const entries = [...document.querySelectorAll('.cli-entry')];
-  const groups = [...document.querySelectorAll('.cli-group')];
-  const details = [...main.querySelectorAll('details')];
-  const text = new Map([...sections, ...entries, ...details].map(element => [element, element.textContent.toLowerCase()]));
-  let previousDetails = null;
-  let queryActive = false;
-  const contains = (element, words) => words.every(word => text.get(element).includes(word));
-
-  function filter() {
-    const query = input.value.trim().toLowerCase();
-    const words = query.split(/\s+/).filter(Boolean);
-    queryActive = words.length > 0;
-    if (queryActive && !previousDetails) previousDetails = new Map(details.map(element => [element, element.open]));
-    let matchingEntries = 0;
-    const reference = document.getElementById('cli-reference');
-    const referenceIntro = reference.querySelector('h2').textContent.toLowerCase();
-    const matchWholeCatalogue = words.every(word => referenceIntro.includes(word));
-    entries.forEach(entry => {
-      entry.hidden = queryActive && !matchWholeCatalogue && !contains(entry, words);
-      if (!entry.hidden) matchingEntries++;
-    });
-    groups.forEach(group => { group.hidden = ![...group.querySelectorAll('.cli-entry')].some(entry => !entry.hidden); });
-    const matching = sections.filter(section => {
-      let matches = !queryActive || contains(section, words);
-      if (section === reference && queryActive) matches = matchingEntries > 0;
-      section.hidden = !matches;
-      const link = links.find(link => link.dataset.docLink === section.id);
-      link.hidden = !matches;
-      return matches;
-    });
-    if (queryActive) {
-      details.forEach(detail => { detail.open = !detail.hidden && contains(detail, words); });
-    } else if (previousDetails) {
-      previousDetails.forEach((open, element) => { element.open = open; });
-      previousDetails = null;
-    }
-    clear.hidden = !queryActive;
-    empty.hidden = matching.length > 0;
-    status.textContent = queryActive
-      ? `${matching.length} matching section${matching.length === 1 ? '' : 's'} · ${matchingEntries} matching CLI entries`
-      : 'Type to filter sections. Press / to search.';
-    scheduleCurrent();
-  }
-  input.addEventListener('input', filter);
-  function clearSearch(focus = true) {
-    input.value = '';
-    filter();
-    if (focus) input.focus();
-  }
-  clear.addEventListener('click', () => clearSearch());
-  reset.addEventListener('click', () => clearSearch());
-  links.forEach(link => link.addEventListener('click', () => {
-    if (queryActive) clearSearch(false);
-    if (mobile.matches) contents.open = false;
-  }));
-  document.addEventListener('keydown', event => {
-    const target = event.target;
-    const editing = target instanceof HTMLElement && (target.matches('input, textarea, select') || target.isContentEditable);
-    if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      event.preventDefault();
-      input.focus();
-    } else if (event.key === 'Escape' && target === input) {
-      if (input.value) clearSearch();
-      else input.blur();
-    }
-  });
   const syncContents = () => { contents.open = !mobile.matches; };
   mobile.addEventListener('change', syncContents);
   syncContents();
 
-  let scheduled = false;
-  function scheduleCurrent() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      const visible = sections.filter(section => !section.hidden);
-      let current = visible[0];
-      for (const section of visible) if (section.getBoundingClientRect().top <= 180) current = section;
-      links.forEach(link => {
-        if (current && link.dataset.docLink === current.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    });
+  function followFragment() {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      const group = target.closest('.cli-group');
+      if (group) group.open = true;
+      target.open = true;
+      target.scrollIntoView();
+    } else if (!target && document.getElementById('get-started')) {
+      // Preserve bookmarks from the original single-page guide.
+      const chapter = [...contents.querySelectorAll('a')].find(link => link.dataset.docLink === id);
+      if (chapter) location.replace(chapter.href);
+    }
   }
-  addEventListener('scroll', scheduleCurrent, { passive: true });
-  addEventListener('resize', scheduleCurrent, { passive: true });
-  main.addEventListener('toggle', scheduleCurrent, true);
-  addEventListener('hashchange', scheduleCurrent);
+  addEventListener('hashchange', followFragment);
 
-  main.querySelectorAll('pre').forEach(pre => {
+  let pending;
+  async function loadIndex() {
+    const response = await fetch('/guide/search.json');
+    if (!response.ok) throw new Error(`Search index: ${response.status}`);
+    return response.json();
+  }
+  async function search() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    clear.hidden = results.hidden = !query;
+    contents.hidden = !!query;
+    status.textContent = query ? 'Searching…' : '';
+    if (!query) return;
+    let index;
+    try {
+      pending ??= loadIndex();
+      index = await pending;
+    } catch {
+      pending = null;
+      status.textContent = input.value.trim() ? 'Search unavailable. Browse the chapters below.' : '';
+      contents.hidden = false;
+      return;
+    }
+    if (query !== input.value.trim().toLowerCase()) return;
+    const words = query.split(/\s+/);
+    const matches = [];
+    for (const item of index) {
+      const title = item.label.toLowerCase();
+      if (!words.every(word => title.includes(word) || item.text.includes(word))) continue;
+      const rank = item.href.startsWith('https:') ? 5 : title === query ? 0 : title.includes(query) ? 1 : words.every(word => title.includes(word)) ? 2 : item.text.includes(query) ? 3 : 4;
+      matches.push({ item, rank });
+    }
+    matches.sort((a, b) => a.rank - b.rank);
+    status.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No results. Try a feature or command.';
+    const links = matches.map(({ item }) => {
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.textContent = item.href.startsWith('https:') ? `${item.label} ↗` : item.label;
+      if (item.chapter !== item.label) {
+        const chapter = document.createElement('small');
+        chapter.textContent = item.chapter;
+        link.prepend(chapter);
+      }
+      return link;
+    });
+    results.replaceChildren(...links);
+    results.scrollTop = 0;
+  }
+  function reset() {
+    input.value = '';
+    search();
+  }
+  input.addEventListener('input', search);
+  clear.addEventListener('click', () => { reset(); input.focus(); });
+  results.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const url = new URL(link.href);
+    if (url.pathname.replace(/\.html$/, '') !== location.pathname.replace(/\.html$/, '')) return;
+    event.preventDefault();
+    reset();
+    if (url.hash === location.hash) {
+      document.getElementById(url.hash.slice(1) || 'docs-main')?.scrollIntoView();
+      followFragment();
+    } else location.hash = url.hash;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === '/' && !event.target.matches('input, textarea, select, [contenteditable]')) {
+      event.preventDefault();
+      input.focus();
+    } else if (event.key === 'Escape' && input.closest('.docs-search').contains(event.target)) {
+      if (input.value) { reset(); input.focus(); }
+      else input.blur();
+    } else if (event.target === input && results.firstElementChild) {
+      if (event.key === 'Enter') results.firstElementChild.click();
+      if (event.key === 'ArrowDown') { event.preventDefault(); results.firstElementChild.focus(); }
+    }
+  });
+
+  document.querySelectorAll('#docs-main pre').forEach(pre => {
     const wrapper = document.createElement('div');
     wrapper.className = 'code-block';
     pre.before(wrapper);
@@ -121,5 +128,6 @@
     wrapper.prepend(copy);
   });
   document.documentElement.classList.add('enhanced');
-  scheduleCurrent();
+  followFragment();
+  if (input.value) search();
 })();

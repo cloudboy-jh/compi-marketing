@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Choose New chat or run this in a Compi terminal:">
+<link rel="canonical" href="https://compi.dev/guide/chat">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Compi">
+<meta property="og:url" content="https://compi.dev/guide/chat">
+<meta property="og:title" content="Chat with agents · Compi documentation 0.10.5">
+<meta property="og:description" content="Choose New chat or run this in a Compi terminal:">
+<meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chat with agents · Compi documentation 0.10.5">
+<meta name="twitter:description" content="Choose New chat or run this in a Compi terminal:">
+<meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta name="twitter:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<link rel="icon" href="/assets/eye.ico" sizes="16x16 32x32 48x48">
+<script>try{const t=localStorage.getItem('compi-appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@650;800&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=6">
+<title>Chat with agents · Compi documentation 0.10.5</title>
+<link rel="stylesheet" href="/docs.css?v=3">
+</head>
+<body class="docs-page"><a class="skip" href="#docs-main">Skip to documentation</a>
+<header class="site-header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Compi home"><img src="/assets/eye.png" width="38" height="38" alt=""><span>Compi</span></a>
+    <nav aria-label="Main navigation">
+      <a class="features-link" href="/#tour">Features</a>
+      <a class="docs-header-link" aria-current="page" href="/docs.html">Docs</a>
+      <a href="https://github.com/cloudboy-jh/compi" aria-label="GitHub"><img class="github" src="/assets/mark-github.svg" width="19" height="19" alt=""><span>GitHub</span></a>
+      <label class="appearance js-only">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>
+        <select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+<aside class="docs-sidebar" aria-label="Documentation tools">
+  <div class="docs-search js-only" role="search">
+    <div class="search-field"><input type="search" id="docs-search" aria-label="Search all chapters" placeholder="Search the guide" aria-keyshortcuts="/" autocomplete="off" aria-controls="search-results"><kbd>/</kbd><button id="clear-search" aria-label="Clear search" hidden>×</button></div>
+    <div id="search-status" role="status"></div>
+    <nav id="search-results" aria-label="Search results" hidden></nav>
+  </div>
+  <details class="docs-contents" id="docs-contents" open><summary>Chapters</summary><nav aria-label="Guide chapters"><div><strong>Start here</strong><a href="/docs.html" data-doc-link="get-started">Get started</a>
+<a href="/guide/workspaces.html" data-doc-link="workspaces">Workspaces and panes</a>
+<a href="/guide/projects.html" data-doc-link="projects">Projects and the sidebar</a></div>
+<div><strong>Daily work</strong><a href="/guide/chat.html" data-doc-link="chat" aria-current="page">Chat with agents</a>
+<a href="/guide/agents.html" data-doc-link="agents">Work with agents</a>
+<a href="/guide/files.html" data-doc-link="files">Files, editing and review</a>
+<a href="/guide/browser.html" data-doc-link="browser">Browser panes</a>
+<a href="/guide/notifications.html" data-doc-link="notifications">Status and notifications</a></div>
+<div><strong>Tools</strong><a href="/guide/appearance.html" data-doc-link="appearance">Appearance and settings</a>
+<a href="/guide/monitor.html" data-doc-link="monitor">Monitor</a>
+<a href="/guide/remote.html" data-doc-link="remote">Remote access</a>
+<a href="/guide/cli-reference.html" data-doc-link="cli-reference">Command reference</a></div>
+<div><strong>Support</strong><a href="/guide/updates.html" data-doc-link="updates">Updates and repair</a>
+<a href="/guide/troubleshooting.html" data-doc-link="troubleshooting">Troubleshooting</a></div></nav></details>
+</aside>
+<main id="docs-main">
+  <article id="chat" class="docs-section">
+    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Compi 0.10.5</a> <span>Field guide</span><h1>Chat with agents</h1></div></header>
+    <p class="section-lead">Choose New chat or run this in a Compi terminal:</p>
+<pre><code>compi chat</code></pre><p>Install OMP, Claude Code, Codex, OpenCode or Pi where the chat runs. Check <strong>Settings → Agents</strong> for Windows and WSL installations. Override the default with <code>compi chat --agent pi</code>.</p>
+<h2 id="agent-setup">Agent setup<a class="heading-link" href="#agent-setup" aria-label="Link to this section">#</a></h2>
+<details id="setup-omp"><summary>OMP</summary><div class="detail-body"><p>Run <code>compi chat --agent omp</code>. Open the model picker, choose <strong>Providers</strong> and sign in. Windows and WSL logins are separate by default.</p></div></details>
+<details id="setup-claude"><summary>Claude Code</summary><div class="detail-body"><p>Run <code>compi chat --agent claude</code>. Use <code>/providers</code> to sign in with a Claude subscription or Anthropic Console.</p></div></details>
+<details id="setup-codex"><summary>Codex</summary><div class="detail-body"><p>Run <code>compi chat --agent codex</code>. Use <code>/providers</code> to choose a ChatGPT account or API key.</p></div></details>
+<details id="setup-opencode"><summary>OpenCode</summary><div class="detail-body"><p>Run <code>compi chat --agent opencode</code>. Choose a provider in <code>/providers</code> and use browser sign-in or an API key.</p></div></details>
+<details id="setup-pi"><summary>Pi</summary><div class="detail-body"><p>Run <code>pi</code> in a terminal and sign in with <code>/login</code>. Then run <code>compi chat --agent pi</code> in a Compi shell. Pi runs tools without asking permission.</p></div></details><ul>
+<li><strong>Start:</strong> Send the first message to turn a draft into a thread. <strong>Open here</strong> switches the draft to another view.</li>
+<li><strong>Return:</strong> Open <strong>Threads</strong> in the palette. Double-click a sidebar title to keep your own name.</li>
+</ul>
+<h2 id="read-an-agents-reply">Read an agent’s reply<a class="heading-link" href="#read-an-agents-reply" aria-label="Link to this section">#</a></h2>
+<p>Click a file link to open it beside chat. Paths resolve in the thread’s folder, including worktrees and WSL. Ctrl/Cmd-click opens local files externally. SSH files stay in Compi.</p>
+<p>Mermaid diagrams render offline once the code block closes. <strong>Copy</strong> keeps the source. Failed diagrams show the source and error.</p>
+<p><strong>Retry</strong> resends the original message. Reattach missing images. <strong>⋯ → Export as Markdown</strong> saves the conversation without model reasoning or tool output.</p>
+<h2 id="worktree-threads">Worktree threads<a class="heading-link" href="#worktree-threads" aria-label="Link to this section">#</a></h2>
+<p><strong>Local</strong> uses your checkout. <strong>Worktree</strong> creates a separate checkout on first send, from HEAD or a selected branch. <strong>New thread in this worktree</strong> shares that checkout. <a href="/guide/agents.html">Run two agents side by side</a>.</p>
+<h2 id="hand-work-to-a-thread">Hand work to a thread<a class="heading-link" href="#hand-work-to-a-thread" aria-label="Link to this section">#</a></h2>
+<p>In a Git project:</p>
+<pre><code>compi --json chat --folder . --prompt &quot;Check the tests&quot; --title &quot;Test review&quot; --background --worktree</code></pre><p>Use the returned <code>result.chat</code> as <code>ID</code>. Acceptance doesn’t mean the work is done.</p>
+<pre><code>compi --json threads status ID</code></pre><p><a href="/guide/cli-reference.html#compi-threads">Thread commands</a> cover names, progress, stopping and export. Explicit model and thinking settings must pass validation before the first prompt is sent.</p>
+
+    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md#chat">Chat ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/USAGE.md#command-line-workspace-control">Command-line workspace control ↗</a></div>
+  </article>
+  <nav class="chapter-turn" aria-label="Adjacent chapters"><a rel="prev" href="/guide/projects.html"><small>← Previous</small>Projects and the sidebar</a><a rel="next" href="/guide/agents.html"><small>Next →</small>Work with agents</a></nav>
+  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user">Release source · 77d6899</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
+</main>
+</div>
+<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release 0.10.5</a></div></div></footer>
+<script src="/theme.js" defer></script><script src="/docs.js?v=3" defer></script>
+</body></html>

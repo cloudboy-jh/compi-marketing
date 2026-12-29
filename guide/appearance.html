@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Open Settings with Ctrl/Cmd+, or jump straight to Appearance:">
+<link rel="canonical" href="https://compi.dev/guide/appearance">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Compi">
+<meta property="og:url" content="https://compi.dev/guide/appearance">
+<meta property="og:title" content="Appearance and settings · Compi documentation 0.10.5">
+<meta property="og:description" content="Open Settings with Ctrl/Cmd+, or jump straight to Appearance:">
+<meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Appearance and settings · Compi documentation 0.10.5">
+<meta name="twitter:description" content="Open Settings with Ctrl/Cmd+, or jump straight to Appearance:">
+<meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
+<meta name="twitter:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
+<link rel="icon" href="/assets/eye.ico" sizes="16x16 32x32 48x48">
+<script>try{const t=localStorage.getItem('compi-appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@650;800&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=6">
+<title>Appearance and settings · Compi documentation 0.10.5</title>
+<link rel="stylesheet" href="/docs.css?v=3">
+</head>
+<body class="docs-page"><a class="skip" href="#docs-main">Skip to documentation</a>
+<header class="site-header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Compi home"><img src="/assets/eye.png" width="38" height="38" alt=""><span>Compi</span></a>
+    <nav aria-label="Main navigation">
+      <a class="features-link" href="/#tour">Features</a>
+      <a class="docs-header-link" aria-current="page" href="/docs.html">Docs</a>
+      <a href="https://github.com/cloudboy-jh/compi" aria-label="GitHub"><img class="github" src="/assets/mark-github.svg" width="19" height="19" alt=""><span>GitHub</span></a>
+      <label class="appearance js-only">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>
+        <select aria-label="Site appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell wrap">
+<aside class="docs-sidebar" aria-label="Documentation tools">
+  <div class="docs-search js-only" role="search">
+    <div class="search-field"><input type="search" id="docs-search" aria-label="Search all chapters" placeholder="Search the guide" aria-keyshortcuts="/" autocomplete="off" aria-controls="search-results"><kbd>/</kbd><button id="clear-search" aria-label="Clear search" hidden>×</button></div>
+    <div id="search-status" role="status"></div>
+    <nav id="search-results" aria-label="Search results" hidden></nav>
+  </div>
+  <details class="docs-contents" id="docs-contents" open><summary>Chapters</summary><nav aria-label="Guide chapters"><div><strong>Start here</strong><a href="/docs.html" data-doc-link="get-started">Get started</a>
+<a href="/guide/workspaces.html" data-doc-link="workspaces">Workspaces and panes</a>
+<a href="/guide/projects.html" data-doc-link="projects">Projects and the sidebar</a></div>
+<div><strong>Daily work</strong><a href="/guide/chat.html" data-doc-link="chat">Chat with agents</a>
+<a href="/guide/agents.html" data-doc-link="agents">Work with agents</a>
+<a href="/guide/files.html" data-doc-link="files">Files, editing and review</a>
+<a href="/guide/browser.html" data-doc-link="browser">Browser panes</a>
+<a href="/guide/notifications.html" data-doc-link="notifications">Status and notifications</a></div>
+<div><strong>Tools</strong><a href="/guide/appearance.html" data-doc-link="appearance" aria-current="page">Appearance and settings</a>
+<a href="/guide/monitor.html" data-doc-link="monitor">Monitor</a>
+<a href="/guide/remote.html" data-doc-link="remote">Remote access</a>
+<a href="/guide/cli-reference.html" data-doc-link="cli-reference">Command reference</a></div>
+<div><strong>Support</strong><a href="/guide/updates.html" data-doc-link="updates">Updates and repair</a>
+<a href="/guide/troubleshooting.html" data-doc-link="troubleshooting">Troubleshooting</a></div></nav></details>
+</aside>
+<main id="docs-main">
+  <article id="appearance" class="docs-section">
+    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Compi 0.10.5</a> <span>Field guide</span><h1>Appearance and settings</h1></div></header>
+    <p class="section-lead">Open Settings with Ctrl/Cmd+, or jump straight to Appearance:</p>
+<pre><code>compi settings appearance</code></pre><p>Choose <strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>, then preview a theme. <strong>Advanced → Terminal colors</strong> overrides only the terminal palette.</p>
+<ul>
+<li><strong>Comfy</strong> adds gutters. <strong>Compact</strong> uses edge-to-edge panes.</li>
+<li><strong>Fonts</strong> controls terminal and file text sizes separately.</li>
+<li><strong>Ctrl+Alt+T</strong> (<strong>Cmd+Alt+T</strong> on Mac) toggles light and dark.</li>
+</ul>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts<a class="heading-link" href="#keyboard-shortcuts" aria-label="Link to this section">#</a></h2>
+<p>In <strong>Settings → Keyboard</strong>, search by command or shortcut. Click a binding and press the new keys. Include Ctrl, Alt, Cmd or a function key so typing still reaches the terminal.</p>
+<h2 id="shell-prompts">Shell prompts<a class="heading-link" href="#shell-prompts" aria-label="Link to this section">#</a></h2>
+<p><strong>Settings → Terminal → Shell prompt</strong> uses Oh My Posh or Starship. Install it where the shell runs.</p>
+
+    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md">Appearance and configuration ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md#motion">Motion ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/CONFIGURATION.md#tab-details">Tab details ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/USAGE.md#shell-prompt">Shell prompt ↗</a></div>
+  </article>
+  <nav class="chapter-turn" aria-label="Adjacent chapters"><a rel="prev" href="/guide/notifications.html"><small>← Previous</small>Status and notifications</a><a rel="next" href="/guide/monitor.html"><small>Next →</small>Monitor</a></nav>
+  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user">Release source · 77d6899</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
+</main>
+</div>
+<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release 0.10.5</a></div></div></footer>
+<script src="/theme.js" defer></script><script src="/docs.js?v=3" defer></script>
+</body></html>
