@@ -3,7 +3,7 @@ const themes = document.querySelector('.themes fieldset');
 function preview() {
   const choice = themes.querySelector(':checked');
   shot.src = `assets/${choice.value}.webp`;
-  shot.alt = `Git log and the thread CLI diff summary in ${choice.labels[0].textContent}`;
+  shot.alt = `Git log and the chat diff summary in ${choice.labels[0].textContent}`;
 }
 themes.addEventListener('change', preview);
 preview();

@@ -34,15 +34,15 @@ function capture(file, width, height, alt, points) {
 }
 
 export const captures = {
-  first: capture('files-browser', 1424, 958, 'A Markdown file above a terminal, with a Browser pane on the right', [
+  first: capture('files-browser', 1424, 916, 'A Markdown file above a terminal, with a Browser pane on the right', [
     [39, 26, '<strong>Files:</strong> read your notes.'],
     [43, 89, '<strong>Terminal:</strong> run commands.'],
     [91, 83, '<strong>Browser:</strong> check docs or preview your app.'],
   ]),
-  agents: capture('worktrees', 2240, 896, 'Claude Code and OMP working side by side in the same Compi window', [
-    [10, 72, '<strong>Sidebar:</strong> two threads in one tab.'],
-    [54, 21, '<strong>Claude Code</strong> edits the release notes.'],
-    [94, 25, '<strong>OMP</strong> investigates the command palette.'],
+  agents: capture('worktrees', 1480, 588, 'Two OMP threads with a floating checklist and a Mermaid diagram', [
+    [36, 32, '<strong>Release notes:</strong> read the draft in the left pane.'],
+    [44, 57, '<strong>Checklist:</strong> click the task count or press Alt+P to toggle it.'],
+    [86, 34, '<strong>Diagram:</strong> choose Enlarge to inspect the build pipeline.'],
   ]),
   review: capture('review-detail', 760, 424, 'A read-only diff of a memory calculation in totals.rs', [
     [61, 13, '<strong>Commit:</strong> the revision under review.'],

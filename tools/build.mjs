@@ -34,7 +34,7 @@ const files = [
   'assets/agent-peeks.webp',
   'assets/sleeper.webp',
   'assets/worktrees.webp',
-  'assets/claude.webp',
+  'assets/checklist.webp',
   'assets/omp.webp',
   'assets/review.webp',
   'assets/review-detail.webp',

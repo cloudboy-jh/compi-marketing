@@ -7,7 +7,7 @@ import { diagrams, captures } from './figures.mjs';
 import { renderGuide } from './guide.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.10.5';
+const version = '0.12.0';
 const ref = `v${version}`;
 const github = 'https://github.com/cloudboy-jh/compi';
 const repository = `${github}/blob/${ref}`;
@@ -157,13 +157,17 @@ Install OMP, Claude Code, Codex, OpenCode or Pi where the chat runs. Check **Set
 
 Click a file link to open it beside chat. Paths resolve in the thread’s folder, including worktrees and WSL. Ctrl/Cmd-click opens local files externally. SSH files stay in Compi.
 
-Mermaid diagrams render offline once the code block closes. **Copy** keeps the source. Failed diagrams show the source and error.
+Click the current activity to inspect a thought or running tool. Click the task count or press **Alt+P** (**Option+P** on Mac) to open the floating checklist. Press **Esc** to close it. Completed tasks hide after two minutes unless you’re reading the list. The shortcut brings them back.
+
+Choose **Enlarge** on a text drawing, Mermaid diagram or supported SVG to inspect it. **Source** shows the original text and **Copy** copies it. If rendering fails, you can still read the source.
 
 **Retry** resends the original message. Reattach missing images. **⋯ → Export as Markdown** saves the conversation without model reasoning or tool output.
 
 ### Worktree threads
 
 **Local** uses your checkout. **Worktree** creates a separate checkout on first send, from HEAD or a selected branch. **New thread in this worktree** shares that checkout. [Run two agents side by side](/guide/agents.html).
+
+Before removing a worktree, close any other threads using it. Compi stops removal if another thread is still open there.
 
 ### Hand work to a thread
 
@@ -262,6 +266,8 @@ On Mac, run Compi from its app bundle and allow notifications when prompted. [Tr
   chapter('appearance', 'Appearance and settings', 'Open Settings with Ctrl/Cmd+, or jump straight to Appearance:', `
 ${code('compi settings appearance')}
 
+Open **Quick Appearance** from the sidebar to change the theme, transparency, opacity or blur. Choose **This window** to leave other windows alone, or **Global** to change the defaults.
+
 Choose **System**, **Light** or **Dark**, then preview a theme. **Advanced → Terminal colors** overrides only the terminal palette.
 
 - **Comfy** adds gutters. **Compact** uses edge-to-edge panes.
@@ -299,7 +305,7 @@ Use your SSH username, host and port. Authentication and host-key checks still a
 Reconnect to the same instance to resume running shells. Files stay on the host. Copy important pasted images out of the remote cache: it evicts older uploads above 512 MiB or 4,096 files.
 `, source('USAGE', 'Remote connections')),
 
-  chapter('updates', 'Updates and repair', 'Save your work first. Updating to 0.10.5 restarts the local daemon and ends its shells and chats. Remote daemons keep running.', `
+  chapter('updates', 'Updates and repair', `Save your work first. Updating to ${version} restarts the local daemon and ends its shells and chats. Remote daemons keep running.`, `
 Open **Settings → Updates** or check from a terminal:
 
 ${code('compi update --check')}

@@ -1,7 +1,7 @@
 {
-  "version": "0.10.5",
-  "ref": "v0.10.5",
-  "commit": "77d6899b51c0bf3589ca1c05ee39d6ce9cfb70fb",
+  "version": "0.12.0",
+  "ref": "v0.12.0",
+  "commit": "037ebea8a4035cf1054dabd759d78fa940400f21",
   "source": "crates/compi-client/src/cli/help.rs",
   "entries": [
     {
