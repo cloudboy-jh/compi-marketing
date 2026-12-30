@@ -9,14 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Compi">
 <meta property="og:url" content="https://compi.dev/guide/monitor">
-<meta property="og:title" content="Monitor · Compi documentation 0.10.5">
+<meta property="og:title" content="Monitor · Compi documentation 0.11.0">
 <meta property="og:description" content="Inspect processes and resource use on the machine running your workspace.">
 <meta property="og:image" content="https://compi.dev/assets/compi-social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Monitor · Compi documentation 0.10.5">
+<meta name="twitter:title" content="Monitor · Compi documentation 0.11.0">
 <meta name="twitter:description" content="Inspect processes and resource use on the machine running your workspace.">
 <meta name="twitter:image" content="https://compi.dev/assets/compi-social-preview.png">
 <meta name="twitter:image:alt" content="Compi with an agent chat, a browser preview and a diff.">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@650;800&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=6">
-<title>Monitor · Compi documentation 0.10.5</title>
+<title>Monitor · Compi documentation 0.11.0</title>
 <link rel="stylesheet" href="/docs.css?v=3">
 </head>
 <body class="docs-page"><a class="skip" href="#docs-main">Skip to documentation</a>
@@ -68,21 +68,21 @@
 </aside>
 <main id="docs-main">
   <article id="monitor" class="docs-section">
-    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Compi 0.10.5</a> <span>Field guide</span><h1>Monitor</h1></div></header>
+    <header class="chapter-heading"><div><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.11.0">Compi 0.11.0</a> <span>Field guide</span><h1>Monitor</h1></div></header>
     <p class="section-lead">Inspect processes and resource use on the machine running your workspace.</p>
 <pre><code>compi monitor</code></pre><p>Choose the Windows host or a WSL2 distribution. Their process IDs and counters are separate. An SSH window monitors the remote host.</p>
 <p>Select a process for history and related processes. <strong>Open terminal</strong> returns to its pane when available. <strong>Quit…</strong> and <strong>Force quit…</strong> confirm and recheck identity.</p>
 <h2 id="inspect-from-a-shell">Inspect from a shell<a class="heading-link" href="#inspect-from-a-shell" aria-label="Link to this section">#</a></h2>
 <pre><code>compi monitor sources
 compi --json monitor totals --history 5m
-compi --json monitor list --group</code></pre><p>Missing values don’t mean zero.</p>
+compi --json monitor list --group</code></pre><p>Missing values don’t mean zero. Percentages skip totals that read zero so you don’t divide by zero.</p>
 
-    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/USAGE.md#files-and-projects-in-the-terminal">Files and projects in the terminal ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user/USAGE.md#command-line-workspace-control">Command-line workspace control ↗</a></div>
+    <div class="manual-links">Full reference: <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.11.0/docs/user/USAGE.md#files-and-projects-in-the-terminal">Files and projects in the terminal ↗</a> · <a class="source-link" href="https://github.com/cloudboy-jh/compi/blob/v0.11.0/docs/user/USAGE.md#command-line-workspace-control">Command-line workspace control ↗</a></div>
   </article>
   <nav class="chapter-turn" aria-label="Adjacent chapters"><a rel="prev" href="/guide/appearance.html"><small>← Previous</small>Appearance and settings</a><a rel="next" href="/guide/remote.html"><small>Next →</small>Remote access</a></nav>
-  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/user">Release source · 77d6899</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.10.5/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
+  <p class="docs-provenance"><a href="https://github.com/cloudboy-jh/compi/blob/v0.11.0/docs/user">Release source · 90383d7</a> · <a href="https://github.com/cloudboy-jh/compi/blob/v0.11.0/docs/dev/DEVELOPMENT.md">Developer documentation ↗</a></p>
 </main>
 </div>
-<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.10.5">Release 0.10.5</a></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="/">Compi</a><div class="footer-links"><a href="/#downloads">Downloads</a><a href="/docs.html">Documentation</a><a href="https://github.com/cloudboy-jh/compi">GitHub</a><a href="https://github.com/cloudboy-jh/compi/releases/tag/v0.11.0">Release 0.11.0</a></div></div></footer>
 <script src="/theme.js" defer></script><script src="/docs.js?v=3" defer></script>
 </body></html>

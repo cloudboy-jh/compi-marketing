@@ -41,14 +41,14 @@ This is a direct-upload Pages project. Pushing to GitHub does not automatically 
 
 ## Documentation sources
 
-`/docs.html` opens the field guide. Search covers all chapters, including collapsed details and individual commands. Old chapter bookmarks such as `/docs.html#chat` open the corresponding guide page. `tools/generate-docs.mjs` uses the checked-in `content/0.10.5/` snapshots. The CLI reference comes from the release's actual `help.rs` catalogue, with `{programs}` and `{agents}` expanded to every chat agent the release names, and provenance in `cli.json`.
+`/docs.html` opens the field guide. Search covers all chapters, including collapsed details and individual commands. Old chapter bookmarks such as `/docs.html#chat` open the corresponding guide page. `tools/generate-docs.mjs` uses the checked-in `content/0.11.0/` snapshots. The CLI reference comes from the release's actual `help.rs` catalogue, with `{programs}` and `{agents}` expanded to every chat agent the release names, and provenance in `cli.json`.
 
 Keep chapters task-focused. Link to the relevant release manual for advanced settings and exceptions rather than copying sections into the guide. Search lists matching manual sections after local results. Keep `content/guides/AGENT_WORKFLOW.md` identical to the product repository’s `docs/user/AGENT_WORKFLOW.md`.
 
 To refresh the pinned sources from a local Compi checkout:
 
 ```sh
-node tools/import-docs.mjs PATH_TO_COMPI_REPOSITORY v0.10.5
+node tools/import-docs.mjs PATH_TO_COMPI_REPOSITORY v0.11.0
 npm run build
 npm run check
 ```
@@ -57,10 +57,10 @@ For a new release, update the version in the generator as well as importing that
 
 ## Content and appearance
 
-- Downloads and platform caveats are pinned to the published Compi 0.10.5 release.
+- Downloads and platform caveats are pinned to the published Compi 0.11.0 release.
 - The site follows the system appearance until a visitor selects Light or Dark. The terminal theme preview is separate and uses real Compi captures, never recolored screenshots.
 - The pixel-art Compis follow the site’s day and night settings. Pause the animation on the illustration, or use your system’s reduced-motion preference for a still scene.
 - Choose an agent below the desk to copy its native chat command or open its sign-in instructions.
-- The product tour shows a 0.9.9 Claude Code and OMP worktree session, the 0.10.5 terminal, notification settings, a file and browser split, and the diff for commit `77d6899`. Phones show a crop of each chat instead of a wide window. The silent reconnection clip follows one process through closing and reopening the window.
+- The product tour shows a 0.9.9 Claude Code and OMP worktree session, current terminal and workspace captures, notification settings, a file and browser split, and the diff for commit `77d6899`. Phones show a crop of each chat instead of a wide window. The silent reconnection clip follows one process through closing and reopening the window.
 - The five agent marks come from Compi’s `crates/compi-client/assets`. Claude and OpenAI use [LobeHub Icons](https://github.com/lobehub/lobe-icons) under the [MIT license](assets/lobehub-LICENSE.txt).
 - `assets/compi-social-preview.png` is the shared 1280×640 preview from the product repository. Older source captures are kept out of the public build.

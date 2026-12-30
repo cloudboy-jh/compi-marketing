@@ -7,7 +7,7 @@ import { diagrams, captures } from './figures.mjs';
 import { renderGuide } from './guide.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const version = '0.10.5';
+const version = '0.11.0';
 const ref = `v${version}`;
 const github = 'https://github.com/cloudboy-jh/compi';
 const repository = `${github}/blob/${ref}`;
@@ -124,7 +124,8 @@ ${diagrams.persistence}
 Click the sidebar’s folder-plus button. Choose **Open folder** or **Clone from URL** (HTTPS or SSH). Adding a project doesn’t open a tab.
 
 - **Ctrl+T** (**Cmd+T** on Mac) opens a shell or chat draft. Set the default in **Settings → General → New tabs**.
-- Hover a card to see its panes. Shift-click or Ctrl/Cmd-click cards, then right-click to combine, group or move them.
+- Hover a card to see its panes and living status: a mini spinner while work runs, a pulsing ring when input is needed, and soft halos when a turn completes or fails. Hover a project header for **+ Thread** or **>_ Terminal**.
+- Shift-click or Ctrl/Cmd-click cards, then right-click to combine, group or move them.
 - Use **Find file in project** to search the selected project.
 
 ### Navigate from the shell
@@ -153,11 +154,21 @@ Install OMP, Claude Code, Codex, OpenCode or Pi where the chat runs. Check **Set
 - **Start:** Send the first message to turn a draft into a thread. **Open here** switches the draft to another view.
 - **Return:** Open **Threads** in the palette. Double-click a sidebar title to keep your own name.
 
+### Model, thinking and planning
+
+Open the model picker above the composer. Drag the **Brain** slider to set thinking from **Off** through **Max** (seven levels). Effort rings stay in sync with your theme.
+
+While the agent works, the **Thinking Rail** collapses and expands with chained step durations. Hover a step and use **Copy**. **Alt+P** toggles the docked **Plan Strip**. A color-coded ring shows context use.
+
 ### Read an agent’s reply
 
 Click a file link to open it beside chat. Paths resolve in the thread’s folder, including worktrees and WSL. Ctrl/Cmd-click opens local files externally. SSH files stay in Compi.
 
+Folded work-run pills show \`+N −M\` counts. Hover for file previews; click for a multi-file diff modal. Hover a message for **Copy** or **Edit**. Assistant turns show their duration.
+
 Mermaid diagrams render offline once the code block closes. **Copy** keeps the source. Failed diagrams show the source and error.
+
+**Ctrl+F** (**Cmd+F** on Mac) searches the conversation. **Ctrl+R** recalls past prompts with fuzzy matching. Scroll up during a busy thread and a **N new** pill jumps you back down.
 
 **Retry** resends the original message. Reattach missing images. **⋯ → Export as Markdown** saves the conversation without model reasoning or tool output.
 
@@ -264,7 +275,7 @@ ${code('compi settings appearance')}
 
 Choose **System**, **Light** or **Dark**, then preview a theme. **Advanced → Terminal colors** overrides only the terminal palette.
 
-- **Comfy** adds gutters. **Compact** uses edge-to-edge panes.
+- **Comfy** adds wider island gutters and deeper surface contrast. **Compact** uses edge-to-edge panes.
 - **Fonts** controls terminal and file text sizes separately.
 - **Ctrl+Alt+T** (**Cmd+Alt+T** on Mac) toggles light and dark.
 
@@ -274,7 +285,7 @@ In **Settings → Keyboard**, search by command or shortcut. Click a binding and
 
 ### Shell prompts
 
-**Settings → Terminal → Shell prompt** uses Oh My Posh or Starship. Install it where the shell runs.
+**Settings → Terminal → Shell prompt** uses Oh My Posh or Starship. Install it where the shell runs. On Windows, ConPTY renders full 24-bit ANSI colors in PowerShell prompts.
 `, settings('Appearance and configuration'), settings('Motion'), settings('Tab details'), source('USAGE', 'Shell prompt')),
 
   chapter('monitor', 'Monitor', 'Inspect processes and resource use on the machine running your workspace.', `
@@ -288,7 +299,7 @@ Select a process for history and related processes. **Open terminal** returns to
 
 ${code('compi monitor sources\ncompi --json monitor totals --history 5m\ncompi --json monitor list --group')}
 
-Missing values don’t mean zero.
+Missing values don’t mean zero. Percentages skip totals that read zero so you don’t divide by zero.
 `, files(), cli()),
 
   chapter('remote', 'Remote access', 'Connect over SSH to a host with a matching <code>compi-daemon</code> on its <code>PATH</code>.', `
@@ -299,7 +310,7 @@ Use your SSH username, host and port. Authentication and host-key checks still a
 Reconnect to the same instance to resume running shells. Files stay on the host. Copy important pasted images out of the remote cache: it evicts older uploads above 512 MiB or 4,096 files.
 `, source('USAGE', 'Remote connections')),
 
-  chapter('updates', 'Updates and repair', 'Save your work first. Updating to 0.10.5 restarts the local daemon and ends its shells and chats. Remote daemons keep running.', `
+  chapter('updates', 'Updates and repair', 'Save your work first. Updating to 0.11.0 restarts the local daemon and ends its shells and chats. Remote daemons keep running.', `
 Open **Settings → Updates** or check from a terminal:
 
 ${code('compi update --check')}
